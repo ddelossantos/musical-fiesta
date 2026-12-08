@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fretboard Songwriter — Zero-Theory Guitar Composition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,13 +71,6 @@
     .jewel-led {
       box-shadow: 0 0 10px #C84B31, inset 0 1px 2px rgba(255, 220, 200, 0.7);
     }
-    .led-pulse {
-      animation: pulseLed 1.5s infinite ease-in-out;
-    }
-    @keyframes pulseLed {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.92); }
-    }
     /* Vintage Chicken-Head / Bakelite Range Slider */
     input[type="range"] {
       -webkit-appearance: none;
@@ -132,11 +125,11 @@
 
       <!-- Quick Audio & Reset Controls -->
       <div class="flex items-center gap-2">
-        <button onclick="strumCurrentRoot('strum')" title="Strum Home Chord" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#E07A22]/20 hover:bg-[#E07A22]/30 border border-[#E07A22]/50 text-[#F5EFE6] text-xs font-semibold transition active:scale-95">
+        <button id="btnHeaderStrum" title="Strum Home Chord" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#E07A22]/20 hover:bg-[#E07A22]/30 border border-[#E07A22]/50 text-[#F5EFE6] text-xs font-semibold transition active:scale-95">
           <span>🎸</span>
           <span class="hidden sm:inline">Strum Root</span>
         </button>
-        <button onclick="resetSongRig()" title="Reset to defaults" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rig-card hover:bg-[#362D27] border border-rig-border text-[#D6C9B8] hover:text-[#F5EFE6] text-xs font-semibold transition active:scale-95">
+        <button id="btnHeaderReset" title="Reset to defaults" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rig-card hover:bg-[#362D27] border border-rig-border text-[#D6C9B8] hover:text-[#F5EFE6] text-xs font-semibold transition active:scale-95">
           <span>↺</span>
           <span>Reset</span>
         </button>
@@ -145,10 +138,10 @@
 
     <!-- Desktop / Tablet Segmented Navigation -->
     <div class="hidden md:flex max-w-4xl mx-auto mt-3 bg-[#14110F] p-1 rounded-xl border border-rig-border">
-      <button onclick="switchStep(1)" id="desk-tab-1" class="step-tab flex-1 py-2 px-4 rounded-lg text-sm font-bold transition flex items-center justify-center gap-2 bg-[#E07A22] text-[#14110F]">
+      <button data-step="1" id="desk-tab-1" class="step-tab flex-1 py-2 px-4 rounded-lg text-sm font-bold transition flex items-center justify-center gap-2 bg-[#E07A22] text-[#14110F]">
         <span>1. Key & Root Voicing</span>
       </button>
-      <button onclick="switchStep(2)" id="desk-tab-2" class="step-tab flex-1 py-2 px-4 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 text-[#C4B7A6] hover:text-[#F5EFE6]">
+      <button data-step="2" id="desk-tab-2" class="step-tab flex-1 py-2 px-4 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 text-[#C4B7A6] hover:text-[#F5EFE6]">
         <span>2. Song Pattern & Groove</span>
       </button>
     </div>
@@ -163,7 +156,7 @@
         <span class="text-[#E07A22] text-base">🔊</span>
         <span>Tap any chord or progression template to hear warm tube-amp guitar playback.</span>
       </div>
-      <button onclick="testGuitarTone()" class="px-2.5 py-1 rounded-lg bg-[#E07A22]/25 text-[#F5EFE6] border border-[#E07A22]/40 font-semibold hover:bg-[#E07A22]/35 active:scale-95 shrink-0">
+      <button id="btnTestPluck" class="px-2.5 py-1 rounded-lg bg-[#E07A22]/25 text-[#F5EFE6] border border-[#E07A22]/40 font-semibold hover:bg-[#E07A22]/35 active:scale-95 shrink-0">
         Test Pluck
       </button>
     </div>
@@ -172,7 +165,6 @@
     <!-- STEP 1: KEY & ROOT CHORD VOICING SELECTOR                 -->
     <!-- ========================================================= -->
     <section id="step-1" class="space-y-5">
-      <!-- Key & Vibe Selector Card -->
       <div class="tweed-panel border border-rig-border rounded-2xl p-4 sm:p-5 pedal-shadow space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -182,10 +174,10 @@
 
           <!-- Major vs Minor Vibe Toggle -->
           <div class="flex bg-[#14110F] p-1 rounded-xl border border-rig-border">
-            <button onclick="setMode('major')" id="btnModeMajor" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-[#E07A22] text-[#14110F]">
+            <button data-mode="major" id="btnModeMajor" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-[#E07A22] text-[#14110F]">
               ☀️ Bright (Major)
             </button>
-            <button onclick="setMode('minor')" id="btnModeMinor" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-[#A89A8A] hover:text-[#F5EFE6]">
+            <button data-mode="minor" id="btnModeMinor" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-[#A89A8A] hover:text-[#F5EFE6]">
               🌙 Moody (Minor)
             </button>
           </div>
@@ -205,9 +197,7 @@
         <!-- 12 Key Tactile Grid -->
         <div>
           <label class="block text-xs font-semibold text-[#B8A99A] mb-2">Tap a Root Note (Guitar-Friendly Open Keys Starred ★):</label>
-          <div id="keyGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2">
-            <!-- Populated by JS -->
-          </div>
+          <div id="keyGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
         </div>
       </div>
 
@@ -220,26 +210,22 @@
             <p class="text-xs text-[#B8A99A]">Upgrade your home chord from basic to expressive.</p>
           </div>
           <div class="flex gap-2">
-            <button onclick="strumCurrentRoot('arpeggio')" class="px-3 py-2.5 rounded-xl bg-rig-card hover:bg-[#362D27] border border-rig-border text-xs font-bold text-[#F5EFE6] flex items-center gap-1.5 active:scale-95">
+            <button id="btnPickRoot" class="px-3 py-2.5 rounded-xl bg-rig-card hover:bg-[#362D27] border border-rig-border text-xs font-bold text-[#F5EFE6] flex items-center gap-1.5 active:scale-95">
               <span>🎸 Pick Notes</span>
             </button>
-            <button onclick="strumCurrentRoot('strum')" class="px-3.5 py-2.5 rounded-xl bg-[#E07A22] hover:bg-[#EA8833] text-[#14110F] text-xs font-extrabold flex items-center gap-1.5 shadow-lg active:scale-95">
+            <button id="btnStrumRootMain" class="px-3.5 py-2.5 rounded-xl bg-[#E07A22] hover:bg-[#EA8833] text-[#14110F] text-xs font-extrabold flex items-center gap-1.5 shadow-lg active:scale-95">
               <span>▶ Strum Chord</span>
             </button>
           </div>
         </div>
 
         <!-- Chord Flavor Pills -->
-        <div id="voicingGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
-          <!-- Populated by JS -->
-        </div>
+        <div id="voicingGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
 
         <!-- Visual Rosewood Guitar Chord Box + Plain-English Tip -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-[#181310] border border-[#4A3B31] rounded-2xl p-4">
           <div class="sm:col-span-5 flex flex-col items-center justify-center bg-[#231914] border border-[#3B2A22] rounded-xl p-2.5 shadow-inner">
-            <div id="chordDiagramContainer" class="w-full max-w-[200px]">
-              <!-- SVG Chord Diagram injected here -->
-            </div>
+            <div id="chordDiagramContainer" class="w-full max-w-[200px]"></div>
             <span class="text-[11px] font-mono text-[#D9A05B] mt-1" id="chordFretHint">Open / Standard Voicing</span>
           </div>
 
@@ -262,7 +248,7 @@
 
         <!-- Next Step CTA -->
         <div class="pt-1 flex justify-end">
-          <button onclick="switchStep(2)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#D9A05B] hover:bg-[#E4AF6E] text-[#14110F] font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95">
+          <button id="btnGoToStep2" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#D9A05B] hover:bg-[#E4AF6E] text-[#14110F] font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95">
             <span>Next: Choose Song Pattern & Groove</span>
             <span>→</span>
           </button>
@@ -274,7 +260,6 @@
     <!-- STEP 2: PROGRESSION PATTERN BUILDER & GROOVE ENGINE       -->
     <!-- ========================================================= -->
     <section id="step-2" class="hidden space-y-5">
-      <!-- Center-Stage One-Tap Pattern Template Selector -->
       <div class="tweed-panel border-2 border-[#D9A05B]/50 rounded-2xl p-4 sm:p-6 pedal-shadow space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -286,7 +271,7 @@
             <p class="text-xs sm:text-sm text-[#D6C9B8]">Tap any formula below to instantly load and hear your progression in <span id="patternKeyBadge" class="text-[#F2A65A] font-bold">C Major</span>.</p>
           </div>
 
-          <button onclick="switchStep(1)" class="px-3.5 py-2 rounded-xl bg-rig-card hover:bg-[#362D27] border border-rig-border text-[#D6C9B8] hover:text-[#F5EFE6] font-bold text-xs transition active:scale-95">
+          <button id="btnBackToStep1" class="px-3.5 py-2 rounded-xl bg-rig-card hover:bg-[#362D27] border border-rig-border text-[#D6C9B8] hover:text-[#F5EFE6] font-bold text-xs transition active:scale-95">
             ← Change Key / Root
           </button>
         </div>
@@ -301,7 +286,7 @@
               </div>
               <p class="text-xs text-[#B8A99A] mt-0.5">Type any sequence (e.g. <span class="font-mono text-[#F5EFE6]">ii v iv i</span> or <span class="font-mono text-[#F5EFE6]">1 6 4 5</span>) or tap degree buttons below to build your progression.</p>
             </div>
-            <button onclick="clearCustomProgression()" class="px-2.5 py-1.5 rounded-lg bg-rig-card hover:bg-[#362D27] border border-rig-border text-[11px] font-semibold text-[#D6C9B8] active:scale-95">
+            <button id="btnClearBars" class="px-2.5 py-1.5 rounded-lg bg-rig-card hover:bg-[#362D27] border border-rig-border text-[11px] font-semibold text-[#D6C9B8] active:scale-95">
               Clear Bars
             </button>
           </div>
@@ -312,10 +297,9 @@
               type="text"
               id="customPatternInput"
               placeholder="Try: ii v iv i  or  I vi IV V"
-              onkeydown="if(event.key==='Enter') applyCustomSequenceInput()"
               class="flex-1 bg-rig-surface border border-rig-border focus:border-[#E07A22] rounded-xl px-3.5 py-2.5 text-sm font-mono text-[#F5EFE6] placeholder-[#7D6E60] outline-none"
             />
-            <button onclick="applyCustomSequenceInput()" class="px-4 py-2.5 rounded-xl bg-[#D9A05B] hover:bg-[#E4AF6E] text-[#14110F] font-extrabold text-xs sm:text-sm shrink-0 transition active:scale-95">
+            <button id="btnBuildSequence" class="px-4 py-2.5 rounded-xl bg-[#D9A05B] hover:bg-[#E4AF6E] text-[#14110F] font-extrabold text-xs sm:text-sm shrink-0 transition active:scale-95">
               Build Sequence
             </button>
           </div>
@@ -323,18 +307,14 @@
           <!-- One-Tap Degree Builder Buttons (1 through 7) -->
           <div>
             <div class="text-[11px] font-semibold text-[#B8A99A] mb-1.5">Or Tap Degrees to Append to Your Sequence (Shows Exact Root Note in Key):</div>
-            <div id="degreeBuilderGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2">
-              <!-- Populated by JS -->
-            </div>
+            <div id="degreeBuilderGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
           </div>
         </div>
 
         <!-- Prominent Pattern Cards Grid -->
         <div>
           <div class="text-xs font-bold text-[#B8A99A] mb-2">Or Choose a One-Tap Preset Template:</div>
-          <div id="patternTemplatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <!-- Populated by JS -->
-          </div>
+          <div id="patternTemplatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
       </div>
 
@@ -351,11 +331,11 @@
 
           <!-- Groove Transport Controls -->
           <div class="flex items-center gap-2 w-full sm:w-auto">
-            <button onclick="toggleGroovePlay()" id="btnPlayGroove" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-[#E07A22] hover:bg-[#EA8833] text-[#14110F] font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg amber-glow transition active:scale-95">
+            <button id="btnPlayGroove" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-[#E07A22] hover:bg-[#EA8833] text-[#14110F] font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg amber-glow transition active:scale-95">
               <span id="playGrooveIcon">▶</span>
               <span id="playGrooveText">Play Groove Loop</span>
             </button>
-            <button onclick="addProgressionBar()" title="Add another bar" class="px-3.5 py-3 rounded-xl bg-rig-card hover:bg-[#362D27] border border-rig-border text-[#F5EFE6] font-bold text-sm active:scale-95">
+            <button id="btnAddBar" title="Add another bar" class="px-3.5 py-3 rounded-xl bg-rig-card hover:bg-[#362D27] border border-rig-border text-[#F5EFE6] font-bold text-sm active:scale-95">
               + Bar
             </button>
           </div>
@@ -365,7 +345,7 @@
         <div class="bg-[#16120F] border border-rig-border rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3 flex-1">
             <span class="text-xs font-bold text-[#B8A99A] shrink-0">TEMPO</span>
-            <input type="range" id="bpmSlider" min="65" max="155" value="96" oninput="updateBpm(this.value)" class="w-full" />
+            <input type="range" id="bpmSlider" min="65" max="155" value="96" class="w-full" />
             <span id="bpmReadout" class="font-mono text-sm font-extrabold text-[#F2A65A] w-16 text-right shrink-0">96 BPM</span>
           </div>
 
@@ -382,16 +362,12 @@
         </div>
 
         <!-- Chord Progression Cards (Timeline) -->
-        <div id="progressionSlotsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <!-- Populated by JS -->
-        </div>
+        <div id="progressionSlotsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
 
         <!-- Per-Slot Chord Diagram & Voicing Inspector Drawer -->
         <div id="slotInspectorPanel" class="bg-[#16120F] border border-[#E07A22]/45 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
           <div class="sm:col-span-4 flex flex-col items-center justify-center bg-[#231914] border border-[#3B2A22] rounded-xl p-2.5 shadow-inner">
-            <div id="slotDiagramContainer" class="w-full max-w-[165px]">
-              <!-- SVG Chord Diagram for selected bar -->
-            </div>
+            <div id="slotDiagramContainer" class="w-full max-w-[165px]"></div>
             <span id="slotFretHint" class="text-[11px] font-mono text-[#D9A05B] mt-1">Bar 1 Voicing Shape</span>
           </div>
           <div class="sm:col-span-8 space-y-2.5">
@@ -400,15 +376,13 @@
                 <span id="slotInspectorTitle" class="px-3 py-1 rounded-lg bg-[#E07A22]/20 border border-[#E07A22]/50 text-[#F5EFE6] font-mono font-extrabold text-base">Bar 1: Dm7</span>
                 <span id="slotInspectorDegree" class="text-xs font-mono text-[#F2A65A] bg-[#D9A05B]/15 border border-[#D9A05B]/30 px-2.5 py-1 rounded-full">ii • Step Up</span>
               </div>
-              <button onclick="auditionSlot(state.inspectedSlotIndex)" class="px-3 py-1.5 rounded-lg bg-[#E07A22] hover:bg-[#EA8833] text-[#14110F] font-extrabold text-xs active:scale-95">
+              <button id="btnStrumInspectedBar" class="px-3 py-1.5 rounded-lg bg-[#E07A22] hover:bg-[#EA8833] text-[#14110F] font-extrabold text-xs active:scale-95">
                 ▶ Strum Bar
               </button>
             </div>
             <div class="bg-rig-card rounded-xl p-3 border border-rig-border">
               <div class="text-[11px] font-bold uppercase tracking-wider text-[#D9A05B] mb-1">Exact Notes in This Chord</div>
-              <div id="slotInspectorNotes" class="flex flex-wrap gap-1.5">
-                <!-- Note pills injected here -->
-              </div>
+              <div id="slotInspectorNotes" class="flex flex-wrap gap-1.5"></div>
             </div>
             <p id="slotInspectorTip" class="text-xs text-[#D6C9B8] leading-relaxed">
               Tap any bar card above to inspect its exact fretboard shape and notes, or swap its voicing buttons to hear different colors.
@@ -423,11 +397,11 @@
   <!-- Sticky Mobile Bottom Navigation Bar -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#181411]/95 backdrop-blur-lg border-t-2 border-rig-border px-3 py-2">
     <div class="grid grid-cols-2 gap-2 max-w-md mx-auto">
-      <button onclick="switchStep(1)" id="mob-tab-1" class="flex flex-col items-center justify-center py-2 px-2 rounded-xl bg-[#E07A22] text-[#14110F] font-extrabold text-xs transition">
+      <button data-step="1" id="mob-tab-1" class="flex flex-col items-center justify-center py-2 px-2 rounded-xl bg-[#E07A22] text-[#14110F] font-extrabold text-xs transition">
         <span class="text-base leading-none mb-0.5">🎸</span>
         <span>1. Key & Root</span>
       </button>
-      <button onclick="switchStep(2)" id="mob-tab-2" class="flex flex-col items-center justify-center py-2 px-2 rounded-xl text-[#A89A8A] hover:text-[#F5EFE6] font-semibold text-xs transition">
+      <button data-step="2" id="mob-tab-2" class="flex flex-col items-center justify-center py-2 px-2 rounded-xl text-[#A89A8A] hover:text-[#F5EFE6] font-semibold text-xs transition">
         <span class="text-base leading-none mb-0.5">🎶</span>
         <span>2. Song Pattern</span>
       </button>
@@ -444,9 +418,9 @@
     // 1. MUSIC THEORY & GUITAR ERGONOMIC DATA
     // =========================================================================
     const SHORT_NOTES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
-    const GUITAR_FRIENDLY_KEYS = new Set([0, 2, 4, 7, 9]); // C, D, E, G, A
+    const GUITAR_FRIENDLY_KEYS = new Set([0, 2, 4, 7, 9]);
     const STRING_NAMES = ['E', 'A', 'D', 'G', 'B', 'e'];
-    const STRING_TUNING_MIDI = [40, 45, 50, 55, 59, 64]; // E2, A2, D3, G3, B3, E4
+    const STRING_TUNING_MIDI = [40, 45, 50, 55, 59, 64];
 
     const SCALE_INTERVALS = {
       major: [0, 2, 4, 5, 7, 9, 11],
@@ -474,135 +448,33 @@
       ]
     };
 
-    // Root Chord Voicing Options (Expanded palette for Major & Minor)
     const ROOT_VOICINGS = {
       major: [
-        {
-          id: 'maj', label: 'Major', suffix: '', mood: 'Pure & Bold',
-          intervals: [0, 4, 7],
-          plain: 'Clean, open, and confident. The classic foundation for rock, country, and pop anthems.',
-          tip: 'Strum all strings cleanly; emphasize the lowest root note on beat 1.'
-        },
-        {
-          id: 'maj7', label: 'Maj7', suffix: 'maj7', mood: 'Dreamy & Warm',
-          intervals: [0, 4, 7, 11],
-          plain: 'Adds a lush, nostalgic shimmer. Instant indie-pop, lo-fi, or neo-soul vibe.',
-          tip: 'Let open strings ring softly—avoid heavy palm muting so the 7th shimmers.'
-        },
-        {
-          id: 'maj9', label: 'Maj9', suffix: 'maj9', mood: 'Lush & Jazzy',
-          intervals: [0, 4, 7, 11, 14],
-          plain: 'Rich, floating texture loved by R&B and modern fingerstyle guitarists.',
-          tip: 'Pluck with your thumb and fingers instead of a heavy pick for maximum warmth.'
-        },
-        {
-          id: 'sus2', label: 'sus2', suffix: 'sus2', mood: 'Open & Cinematic',
-          intervals: [0, 2, 7],
-          plain: 'Neither happy nor sad—creates a wide-open, atmospheric chime.',
-          tip: 'Lift your middle finger off a standard major shape to let the open 2nd ring.'
-        },
-        {
-          id: 'sus4', label: 'sus4', suffix: 'sus4', mood: 'Anthemic Lift',
-          intervals: [0, 5, 7],
-          plain: 'Classic rock/folk suspension that builds bright anticipation before resolving to Major.',
-          tip: 'Great for rhythmic strumming patterns where you toggle between sus4 and standard Major.'
-        },
-        {
-          id: 'add9', label: 'add9', suffix: 'add9', mood: 'Modern Sparkle',
-          intervals: [0, 4, 7, 14],
-          plain: 'Keeps the punch of a major chord while adding a bright bell-like top note.',
-          tip: 'Keep your pinky anchored on the 3rd fret of the B or high E string.'
-        },
-        {
-          id: '6', label: 'Major 6', suffix: '6', mood: 'Vintage & Sunny',
-          intervals: [0, 4, 7, 9],
-          plain: 'Warm vintage soul, Motown, and surf-rock sweetness.',
-          tip: 'Pairs effortlessly with walking basslines on the low E and A strings.'
-        },
-        {
-          id: '6/9', label: '6/9', suffix: '6/9', mood: 'Smooth Bossa/Jazz',
-          intervals: [0, 4, 7, 9, 14],
-          plain: 'Ultra-smooth, sophisticated ending chord used in jazz, bossa nova, and soul.',
-          tip: 'Bar adjacent strings with one finger pad for an effortless movable jazz grip.'
-        },
-        {
-          id: '7', label: 'Dom 7', suffix: '7', mood: 'Bluesy & Gritty',
-          intervals: [0, 4, 7, 10],
-          plain: 'Adds instant blues, funk, and rock-and-roll swagger to your home chord.',
-          tip: 'Dig in with a percussive strumming hand—ideal for 12-bar blues and funk.'
-        },
-        {
-          id: '5', label: 'Power (5)', suffix: '5', mood: 'Heavy & Punchy',
-          intervals: [0, 7],
-          plain: 'Root + 5th only. Massive, focused wall-of-sound clarity with overdrive or distortion.',
-          tip: 'Mute the higher treble strings with your index finger so only the bottom 2–3 strings roar.'
-        }
+        { id: 'maj', label: 'Major', suffix: '', mood: 'Pure & Bold', intervals: [0, 4, 7], plain: 'Clean, open, and confident. The classic foundation for rock, country, and pop anthems.', tip: 'Strum all strings cleanly; emphasize the lowest root note on beat 1.' },
+        { id: 'maj7', label: 'Maj7', suffix: 'maj7', mood: 'Dreamy & Warm', intervals: [0, 4, 7, 11], plain: 'Adds a lush, nostalgic shimmer. Instant indie-pop, lo-fi, or neo-soul vibe.', tip: 'Let open strings ring softly—avoid heavy palm muting so the 7th shimmers.' },
+        { id: 'maj9', label: 'Maj9', suffix: 'maj9', mood: 'Lush & Jazzy', intervals: [0, 4, 7, 11, 14], plain: 'Rich, floating texture loved by R&B and modern fingerstyle guitarists.', tip: 'Pluck with your thumb and fingers instead of a heavy pick for maximum warmth.' },
+        { id: 'sus2', label: 'sus2', suffix: 'sus2', mood: 'Open & Cinematic', intervals: [0, 2, 7], plain: 'Neither happy nor sad—creates a wide-open, atmospheric chime.', tip: 'Lift your middle finger off a standard major shape to let the open 2nd ring.' },
+        { id: 'sus4', label: 'sus4', suffix: 'sus4', mood: 'Anthemic Lift', intervals: [0, 5, 7], plain: 'Classic rock/folk suspension that builds bright anticipation before resolving to Major.', tip: 'Great for rhythmic strumming patterns where you toggle between sus4 and standard Major.' },
+        { id: 'add9', label: 'add9', suffix: 'add9', mood: 'Modern Sparkle', intervals: [0, 4, 7, 14], plain: 'Keeps the punch of a major chord while adding a bright bell-like top note.', tip: 'Keep your pinky anchored on the 3rd fret of the B or high E string.' },
+        { id: '6', label: 'Major 6', suffix: '6', mood: 'Vintage & Sunny', intervals: [0, 4, 7, 9], plain: 'Warm vintage soul, Motown, and surf-rock sweetness.', tip: 'Pairs effortlessly with walking basslines on the low E and A strings.' },
+        { id: '6/9', label: '6/9', suffix: '6/9', mood: 'Smooth Bossa/Jazz', intervals: [0, 4, 7, 9, 14], plain: 'Ultra-smooth, sophisticated ending chord used in jazz, bossa nova, and soul.', tip: 'Bar adjacent strings with one finger pad for an effortless movable jazz grip.' },
+        { id: '7', label: 'Dom 7', suffix: '7', mood: 'Bluesy & Gritty', intervals: [0, 4, 7, 10], plain: 'Adds instant blues, funk, and rock-and-roll swagger to your home chord.', tip: 'Dig in with a percussive strumming hand—ideal for 12-bar blues and funk.' },
+        { id: '5', label: 'Power (5)', suffix: '5', mood: 'Heavy & Punchy', intervals: [0, 7], plain: 'Root + 5th only. Massive, focused wall-of-sound clarity with overdrive or distortion.', tip: 'Mute the higher treble strings with your index finger so only the bottom 2–3 strings roar.' }
       ],
       minor: [
-        {
-          id: 'm', label: 'Minor', suffix: 'm', mood: 'Raw & Emotional',
-          intervals: [0, 3, 7],
-          plain: 'Focused, soulful, and serious. Works in everything from acoustic ballads to heavy riffs.',
-          tip: 'Dig into the low strings for weight, or arpeggiate top strings for intimacy.'
-        },
-        {
-          id: 'm7', label: 'm7', suffix: 'm7', mood: 'Smooth & Soulful',
-          intervals: [0, 3, 7, 10],
-          plain: 'Takes the sharp edge off a minor chord and makes it silky, groovy, and modern.',
-          tip: 'Essential for neo-soul, funk rhythm chops, and smooth ii–V–i turnarounds.'
-        },
-        {
-          id: 'm9', label: 'm9', suffix: 'm9', mood: 'Late-Night Vibe',
-          intervals: [0, 3, 7, 10, 14],
-          plain: 'Deep, hypnotic R&B and chill-hop texture that sounds huge with minimal finger movement.',
-          tip: 'Great as a vamp chord—groove on this single chord while soloing in the key.'
-        },
-        {
-          id: 'sus2', label: 'sus2', suffix: 'sus2', mood: 'Ambient & Open',
-          intervals: [0, 2, 7],
-          plain: 'Replaces the minor 3rd with an airy, haunting 2nd for post-rock and indie intros.',
-          tip: 'Let every string ring out clearly with a touch of reverb or delay.'
-        },
-        {
-          id: 'sus4', label: 'sus4', suffix: 'sus4', mood: 'Suspended Drama',
-          intervals: [0, 5, 7],
-          plain: 'Builds dramatic suspense that begs to resolve back to the regular minor chord.',
-          tip: 'Hammer-on and pull-off the 4th note for instant acoustic storytelling.'
-        },
-        {
-          id: 'madd9', label: 'm(add9)', suffix: 'm(add9)', mood: 'Dark & Poetic',
-          intervals: [0, 3, 7, 14],
-          plain: 'Adds a poignant, cinematic tension note on top of a standard minor triad.',
-          tip: 'Arpeggiate from the bass note up to the high 9th for instant emotion.'
-        },
-        {
-          id: 'm11', label: 'm11', suffix: 'm11', mood: 'Expansive & Modern',
-          intervals: [0, 3, 7, 10, 17],
-          plain: 'Expansive modern chord voicing that uses open guitar strings for a huge stereo feel.',
-          tip: 'Works best around the 5th or 7th fret letting open B and E strings ring.'
-        },
-        {
-          id: 'm6', label: 'm6', suffix: 'm6', mood: 'Noir & Cinematic',
-          intervals: [0, 3, 7, 9],
-          plain: 'Mysterious, classic film-score and gypsy-jazz color.',
-          tip: 'Awesome closing chord at the end of a minor verse.'
-        },
-        {
-          id: 'mMaj7', label: 'm(Maj7)', suffix: 'm(Maj7)', mood: 'Spy / Dramatic',
-          intervals: [0, 3, 7, 11],
-          plain: 'Classic dramatic tension chord—think classic cinema themes and progressive rock.',
-          tip: 'Use sparingly as a dramatic passing chord or final mysterious ring-out.'
-        },
-        {
-          id: '5', label: 'Power (5)', suffix: '5', mood: 'Heavy & Riff-Ready',
-          intervals: [0, 7],
-          plain: 'Strips out the 3rd for pure rock and metal riff power.',
-          tip: 'Palm-mute the lowest two strings for tight, chugging rhythm grooves.'
-        }
+        { id: 'm', label: 'Minor', suffix: 'm', mood: 'Raw & Emotional', intervals: [0, 3, 7], plain: 'Focused, soulful, and serious. Works in everything from acoustic ballads to heavy riffs.', tip: 'Dig into the low strings for weight, or arpeggiate top strings for intimacy.' },
+        { id: 'm7', label: 'm7', suffix: 'm7', mood: 'Smooth & Soulful', intervals: [0, 3, 7, 10], plain: 'Takes the sharp edge off a minor chord and makes it silky, groovy, and modern.', tip: 'Essential for neo-soul, funk rhythm chops, and smooth ii–V–i turnarounds.' },
+        { id: 'm9', label: 'm9', suffix: 'm9', mood: 'Late-Night Vibe', intervals: [0, 3, 7, 10, 14], plain: 'Deep, hypnotic R&B and chill-hop texture that sounds huge with minimal finger movement.', tip: 'Great as a vamp chord—groove on this single chord while soloing in the key.' },
+        { id: 'sus2', label: 'sus2', suffix: 'sus2', mood: 'Ambient & Open', intervals: [0, 2, 7], plain: 'Replaces the minor 3rd with an airy, haunting 2nd for post-rock and indie intros.', tip: 'Let every string ring out clearly with a touch of reverb or delay.' },
+        { id: 'sus4', label: 'sus4', suffix: 'sus4', mood: 'Suspended Drama', intervals: [0, 5, 7], plain: 'Builds dramatic suspense that begs to resolve back to the regular minor chord.', tip: 'Hammer-on and pull-off the 4th note for instant acoustic storytelling.' },
+        { id: 'madd9', label: 'm(add9)', suffix: 'm(add9)', mood: 'Dark & Poetic', intervals: [0, 3, 7, 14], plain: 'Adds a poignant, cinematic tension note on top of a standard minor triad.', tip: 'Arpeggiate from the bass note up to the high 9th for instant emotion.' },
+        { id: 'm11', label: 'm11', suffix: 'm11', mood: 'Expansive & Modern', intervals: [0, 3, 7, 10, 17], plain: 'Expansive modern chord voicing that uses open guitar strings for a huge stereo feel.', tip: 'Works best around the 5th or 7th fret letting open B and E strings ring.' },
+        { id: 'm6', label: 'm6', suffix: 'm6', mood: 'Noir & Cinematic', intervals: [0, 3, 7, 9], plain: 'Mysterious, classic film-score and gypsy-jazz color.', tip: 'Awesome closing chord at the end of a minor verse.' },
+        { id: 'mMaj7', label: 'm(Maj7)', suffix: 'm(Maj7)', mood: 'Spy / Dramatic', intervals: [0, 3, 7, 11], plain: 'Classic dramatic tension chord—think classic cinema themes and progressive rock.', tip: 'Use sparingly as a dramatic passing chord or final mysterious ring-out.' },
+        { id: '5', label: 'Power (5)', suffix: '5', mood: 'Heavy & Riff-Ready', intervals: [0, 7], plain: 'Strips out the 3rd for pure rock and metal riff power.', tip: 'Palm-mute the lowest two strings for tight, chugging rhythm grooves.' }
       ]
     };
 
-    // Curated Song Progression Patterns (including ii-V-I and ii-v-iv-i)
     const PROGRESSION_PATTERNS = [
       {
         id: 'ii-V-I',
@@ -678,7 +550,6 @@
       }
     ];
 
-    // Expanded Chord Extension Choices per slot
     const SLOT_VARIATIONS = [
       { label: 'Triad', ext: 'AUTO' },
       { label: '7th', ext: '7_AUTO' },
@@ -692,133 +563,146 @@
     ];
 
     // =========================================================================
-    // 2. APPLICATION STATE
+    // 2. APPLICATION STATE & MEMOIZATION CACHE
     // =========================================================================
     const state = {
       step: 1,
-      keyIndex: 0, // 0 = C
-      mode: 'major', // 'major' | 'minor'
+      keyIndex: 0,
+      mode: 'major',
       rootVoicingId: 'maj7',
       selectedPatternId: 'ii-V-I',
       customLabel: '',
-      progression: [], // array of { degreeIdx, ext }
+      progression: [],
       inspectedSlotIndex: 0,
       bpm: 96,
       isPlaying: false,
       currentStepIndex: -1,
-      currentBeat: 0,
-      loopTimer: null
+      currentBeat: 0
     };
 
+    const voicingCache = new Map();
+
     // =========================================================================
-    // 3. WEB AUDIO API — SYNTHESIZED GUITAR & BACKING GROOVE ENGINE
+    // 3. WEB AUDIO API — MASTER BUS & LOOKAHEAD GROOVE SCHEDULER
     // =========================================================================
     let audioCtx = null;
+    let masterBus = null;
+    let schedulerTimer = null;
+    let nextNoteTime = 0;
+
+    const LOOKAHEAD_MS = 25;
+    const SCHEDULE_AHEAD_SEC = 0.12;
 
     function ensureAudioContext() {
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AudioContextClass();
+
+        const compressor = audioCtx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-16, audioCtx.currentTime);
+        compressor.knee.setValueAtTime(18, audioCtx.currentTime);
+        compressor.ratio.setValueAtTime(4, audioCtx.currentTime);
+        compressor.attack.setValueAtTime(0.004, audioCtx.currentTime);
+        compressor.release.setValueAtTime(0.18, audioCtx.currentTime);
+
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.9, audioCtx.currentTime);
+
+        compressor.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        masterBus = compressor;
       }
+
       if (audioCtx.state === 'suspended') {
         audioCtx.resume();
       }
+
       const banner = document.getElementById('audioStatusBanner');
       if (banner && !banner.dataset.dismissed) {
         banner.dataset.dismissed = 'true';
         banner.classList.add('opacity-60');
       }
+      return audioCtx;
     }
 
     function midiToFreq(midi) {
       return 440 * Math.pow(2, (midi - 69) / 12);
     }
 
-    // Plucked string synthesizer with warm lowpass body resonance
-    function playGuitarNote(midi, startTimeOffset = 0, duration = 1.6, velocity = 0.28) {
-      try {
-        ensureAudioContext();
-        const now = audioCtx.currentTime + startTimeOffset;
-        const freq = midiToFreq(midi);
+    function playGuitarNoteAt(midi, startTime, duration = 1.6, velocity = 0.24) {
+      const ctx = ensureAudioContext();
+      if (!ctx || !masterBus) return;
 
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        const gain = audioCtx.createGain();
+      const freq = midiToFreq(midi);
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const osc2Gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
 
-        // Warm acoustic/clean electric harmonic blend
-        osc1.type = 'triangle';
-        osc2.type = 'sawtooth';
-        osc1.frequency.setValueAtTime(freq, now);
-        osc2.frequency.setValueAtTime(freq * 1.0015, now); // subtle chorus warmth
+      osc1.type = 'triangle';
+      osc2.type = 'sawtooth';
+      osc1.frequency.setValueAtTime(freq, startTime);
+      osc2.frequency.setValueAtTime(freq * 1.0015, startTime);
+      osc2Gain.gain.setValueAtTime(0.26, startTime);
 
-        // Dynamic pluck filter envelope (bright attack -> warm sustain)
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(Math.min(freq * 6, 3600), now);
-        filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.6, 260), now + duration * 0.85);
-        filter.Q.value = 1.8;
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(freq * 6, 3600), startTime);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.6, 260), startTime + duration * 0.85);
+      filter.Q.setValueAtTime(1.8, startTime);
 
-        // Amplitude envelope
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(velocity, now + 0.014);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(velocity, startTime + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
 
-        // Balance triangle body vs sawtooth bite
-        const osc2Gain = audioCtx.createGain();
-        osc2Gain.gain.value = 0.28;
+      osc1.connect(filter);
+      osc2.connect(osc2Gain);
+      osc2Gain.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterBus);
 
-        osc1.connect(filter);
-        osc2.connect(osc2Gain);
-        osc2Gain.connect(filter);
+      osc1.start(startTime);
+      osc2.start(startTime);
+      osc1.stop(startTime + duration + 0.04);
+      osc2.stop(startTime + duration + 0.04);
+    }
 
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
+    function playGroovePercussionAt(type, time) {
+      const ctx = ensureAudioContext();
+      if (!ctx || !masterBus) return;
 
-        osc1.start(now);
-        osc2.start(now);
-        osc1.stop(now + duration + 0.05);
-        osc2.stop(now + duration + 0.05);
-      } catch (e) {
-        // Fallback safety
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      if (type === 'kick') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(125, time);
+        osc.frequency.exponentialRampToValueAtTime(42, time + 0.14);
+        gain.gain.setValueAtTime(0.32, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.18);
+        osc.connect(gain);
+        gain.connect(masterBus);
+        osc.start(time);
+        osc.stop(time + 0.2);
+      } else if (type === 'rim') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(420, time);
+        osc.frequency.exponentialRampToValueAtTime(140, time + 0.06);
+        gain.gain.setValueAtTime(0.16, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.07);
+        osc.connect(gain);
+        gain.connect(masterBus);
+        osc.start(time);
+        osc.stop(time + 0.08);
       }
     }
 
-    // Drum / Groove percussion synth for backing loop
-    function playGroovePercussion(type) {
-      try {
-        ensureAudioContext();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-
-        if (type === 'kick') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(125, now);
-          osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
-          gain.gain.setValueAtTime(0.32, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.2);
-        } else if (type === 'rim') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(140, now + 0.06);
-          gain.gain.setValueAtTime(0.16, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.08);
-        }
-      } catch (e) {}
-    }
-
     function playChordMidiNotes(midiNotes, style = 'strum', duration = 1.8) {
+      const ctx = ensureAudioContext();
+      const baseTime = ctx.currentTime + 0.01;
       const gap = style === 'arpeggio' ? 0.14 : 0.038;
       midiNotes.forEach((midi, idx) => {
-        playGuitarNote(midi, idx * gap, duration, 0.22);
+        playGuitarNoteAt(midi, baseTime + idx * gap, duration, 0.22);
       });
     }
 
@@ -837,24 +721,26 @@
     }
 
     function getChordIntervalsFromExt(ext, baseQuality) {
-      if (ext === 'maj7') return [0, 4, 7, 11];
-      if (ext === 'maj9') return [0, 4, 7, 11, 14];
-      if (ext === 'm7') return [0, 3, 7, 10];
-      if (ext === 'm9') return [0, 3, 7, 10, 14];
-      if (ext === 'm11') return [0, 3, 7, 10, 17];
-      if (ext === 'm(add9)') return [0, 3, 7, 14];
-      if (ext === 'm(Maj7)') return [0, 3, 7, 11];
-      if (ext === 'm6') return [0, 3, 7, 9];
-      if (ext === '6') return [0, 4, 7, 9];
-      if (ext === '6/9') return [0, 4, 7, 9, 14];
-      if (ext === 'sus2') return [0, 2, 7];
-      if (ext === 'sus4') return [0, 5, 7];
-      if (ext === 'add9') return [0, 4, 7, 14];
-      if (ext === '7') return [0, 4, 7, 10];
-      if (ext === '5') return [0, 7];
-      if (ext === 'm7b5') return [0, 3, 6, 10];
-      if (ext === 'm') return [0, 3, 7];
-      // Default triad by quality
+      const map = {
+        maj7: [0, 4, 7, 11],
+        maj9: [0, 4, 7, 11, 14],
+        m7: [0, 3, 7, 10],
+        m9: [0, 3, 7, 10, 14],
+        m11: [0, 3, 7, 10, 17],
+        'm(add9)': [0, 3, 7, 14],
+        'm(Maj7)': [0, 3, 7, 11],
+        m6: [0, 3, 7, 9],
+        '6': [0, 4, 7, 9],
+        '6/9': [0, 4, 7, 9, 14],
+        sus2: [0, 2, 7],
+        sus4: [0, 5, 7],
+        add9: [0, 4, 7, 14],
+        '7': [0, 4, 7, 10],
+        '5': [0, 7],
+        m7b5: [0, 3, 6, 10],
+        m: [0, 3, 7]
+      };
+      if (map[ext]) return map[ext];
       if (baseQuality === 'min') return [0, 3, 7];
       if (baseQuality === 'dim') return [0, 3, 6];
       return [0, 4, 7];
@@ -864,20 +750,21 @@
       return intervals.map(iv => SHORT_NOTES[(rootPitchClass + iv) % 12]);
     }
 
-    // Algorithmically builds a playable, ergonomic 6-string guitar voicing for ANY root + intervals
     function computePlayableGuitarVoicing(rootPitchClass, intervals) {
-      const targetPitchClasses = new Set(intervals.map(iv => (rootPitchClass + iv) % 12));
+      const cacheKey = `${rootPitchClass}:${intervals.join(',')}`;
+      const cached = voicingCache.get(cacheKey);
+      if (cached) return cached;
 
-      // Decide whether root sits best on 6th string (E) or 5th string (A)
+      const chordPcs = intervals.map(iv => (rootPitchClass + iv) % 12);
+      const targetPitchClasses = new Set(chordPcs);
+      const colorPcs = new Set(chordPcs.filter((_, idx) => idx === 1 || idx >= 3));
+
       const fretOn6 = (rootPitchClass - (STRING_TUNING_MIDI[0] % 12) + 12) % 12;
       const fretOn5 = (rootPitchClass - (STRING_TUNING_MIDI[1] % 12) + 12) % 12;
 
       let bassString = 0;
       let bassFret = fretOn6;
-      if (fretOn5 <= 5 && fretOn6 > 4) {
-        bassString = 1;
-        bassFret = fretOn5;
-      } else if (fretOn6 > 7 && fretOn5 <= 7) {
+      if ((fretOn5 <= 5 && fretOn6 > 4) || (fretOn6 > 7 && fretOn5 <= 7)) {
         bassString = 1;
         bassFret = fretOn5;
       }
@@ -887,40 +774,49 @@
 
       const frets = [-1, -1, -1, -1, -1, -1];
       frets[bassString] = bassFret;
+      const coveredPcs = new Set([rootPitchClass]);
 
-      // Fill remaining higher strings with ergonomic chord tones
       for (let s = bassString + 1; s < 6; s++) {
         const openPc = STRING_TUNING_MIDI[s] % 12;
-        let chosenFret = -1;
+        const candidates = [];
 
-        // Check open string first if windowMin === 0
         if (windowMin === 0 && targetPitchClasses.has(openPc)) {
-          chosenFret = 0;
-        } else {
-          for (let f = Math.max(1, windowMin); f <= windowMax; f++) {
-            const pc = (openPc + f) % 12;
-            if (targetPitchClasses.has(pc)) {
-              chosenFret = f;
-              break;
-            }
+          candidates.push({ fret: 0, pc: openPc });
+        }
+        for (let f = Math.max(1, windowMin); f <= windowMax; f++) {
+          const pc = (openPc + f) % 12;
+          if (targetPitchClasses.has(pc)) {
+            candidates.push({ fret: f, pc });
           }
         }
-        frets[s] = chosenFret;
+
+        if (candidates.length > 0) {
+          candidates.sort((a, b) => {
+            const aMissingColor = colorPcs.has(a.pc) && !coveredPcs.has(a.pc) ? 1 : 0;
+            const bMissingColor = colorPcs.has(b.pc) && !coveredPcs.has(b.pc) ? 1 : 0;
+            if (aMissingColor !== bMissingColor) return bMissingColor - aMissingColor;
+            const aNew = !coveredPcs.has(a.pc) ? 1 : 0;
+            const bNew = !coveredPcs.has(b.pc) ? 1 : 0;
+            if (aNew !== bNew) return bNew - aNew;
+            return a.fret - b.fret;
+          });
+          frets[s] = candidates[0].fret;
+          coveredPcs.add(candidates[0].pc);
+        }
       }
 
-      // Compute playable MIDI notes
       const midiNotes = [];
       frets.forEach((f, sIdx) => {
-        if (f >= 0) {
-          midiNotes.push(STRING_TUNING_MIDI[sIdx] + f);
-        }
+        if (f >= 0) midiNotes.push(STRING_TUNING_MIDI[sIdx] + f);
       });
 
       const activeFrets = frets.filter(f => f > 0);
       const minActive = activeFrets.length ? Math.min(...activeFrets) : 0;
       const startFret = minActive > 3 ? minActive : 1;
 
-      return { frets, midiNotes, startFret, bassString };
+      const result = { frets, midiNotes, startFret, bassString, rootPitchClass };
+      voicingCache.set(cacheKey, result);
+      return result;
     }
 
     function getRootChordData() {
@@ -929,16 +825,11 @@
       const rootName = SHORT_NOTES[state.keyIndex];
       const displayName = `${rootName}${voicing.suffix}`;
       const shape = computePlayableGuitarVoicing(state.keyIndex, voicing.intervals);
-      return {
-        ...voicing,
-        rootName,
-        displayName,
-        ...shape
-      };
+      return { ...voicing, rootName, displayName, ...shape };
     }
 
     function renderChordDiagramSVG(chordData) {
-      const { frets, startFret } = chordData;
+      const { frets, startFret, rootPitchClass } = chordData;
       const width = 180;
       const height = 185;
       const leftPad = 28;
@@ -946,28 +837,25 @@
       const stringGap = 24;
       const fretGap = 32;
       const numFrets = 4;
+      const activeRootPc = typeof rootPitchClass === 'number' ? rootPitchClass : state.keyIndex;
 
       let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-auto">`;
 
-      // Fret position label if higher up neck
       if (startFret > 1) {
         svg += `<text x="6" y="${topPad + 22}" fill="#F2A65A" font-size="12" font-family="JetBrains Mono" font-weight="700">${startFret}fr</text>`;
       }
 
-      // Vintage Bone Nut or top fret line
       if (startFret === 1) {
         svg += `<rect x="${leftPad}" y="${topPad - 4}" width="${stringGap * 5}" height="5.5" rx="2" fill="#F5EFE6" />`;
       } else {
         svg += `<line x1="${leftPad}" y1="${topPad}" x2="${leftPad + stringGap * 5}" y2="${topPad}" stroke="#7A6555" stroke-width="2" />`;
       }
 
-      // Horizontal Fret Wires (Nickel-Silver)
       for (let f = 1; f <= numFrets; f++) {
         const y = topPad + f * fretGap;
         svg += `<line x1="${leftPad}" y1="${y}" x2="${leftPad + stringGap * 5}" y2="${y}" stroke="#6B5A4E" stroke-width="1.6" />`;
       }
 
-      // Vertical String Lines (Phosphor Bronze / Nickel) & Markers
       for (let s = 0; s < 6; s++) {
         const x = leftPad + s * stringGap;
         const strokeW = 2.4 - s * 0.25;
@@ -976,24 +864,20 @@
 
         const fretVal = frets[s];
         if (fretVal === -1) {
-          // Muted string X in Vintage Oxblood
           svg += `<text x="${x}" y="${topPad - 10}" text-anchor="middle" fill="#C84B31" font-size="12" font-family="JetBrains Mono" font-weight="700">×</text>`;
         } else if (fretVal === 0) {
-          // Open string O in Cream Parchment
           svg += `<circle cx="${x}" cy="${topPad - 13}" r="4.5" fill="none" stroke="#F5EFE6" stroke-width="2" />`;
         } else {
           const relFret = fretVal - startFret + 1;
           if (relFret >= 1 && relFret <= numFrets) {
             const cy = topPad + (relFret - 0.5) * fretGap;
-            const isRoot = ((STRING_TUNING_MIDI[s] + fretVal) % 12) === state.keyIndex;
+            const isRoot = ((STRING_TUNING_MIDI[s] + fretVal) % 12) === activeRootPc;
             const fill = isRoot ? '#E07A22' : '#F5EFE6';
-            const textColor = '#14110F';
             svg += `<circle cx="${x}" cy="${cy}" r="10.5" fill="${fill}" stroke="#14110F" stroke-width="1.2" />`;
-            svg += `<text x="${x}" y="${cy + 3.5}" text-anchor="middle" fill="${textColor}" font-size="10" font-family="JetBrains Mono" font-weight="800">${fretVal}</text>`;
+            svg += `<text x="${x}" y="${cy + 3.5}" text-anchor="middle" fill="#14110F" font-size="10" font-family="JetBrains Mono" font-weight="800">${fretVal}</text>`;
           }
         }
 
-        // String names at bottom
         svg += `<text x="${x}" y="${topPad + numFrets * fretGap + 16}" text-anchor="middle" fill="#B8A99A" font-size="10" font-family="JetBrains Mono">${STRING_NAMES[s]}</text>`;
       }
 
@@ -1002,7 +886,7 @@
     }
 
     // =========================================================================
-    // 5. STEP 1: KEY GRID & ROOT CHORD VOICING RENDERERS
+    // 5. STEP 1 RENDERERS
     // =========================================================================
     function renderKeyGrid() {
       const grid = document.getElementById('keyGrid');
@@ -1012,7 +896,7 @@
         const isSelected = state.keyIndex === idx;
         const isOpenFriendly = GUITAR_FRIENDLY_KEYS.has(idx);
         return `
-          <button onclick="selectKey(${idx})"
+          <button data-key-idx="${idx}"
             class="py-3 px-2 rounded-xl border-2 font-extrabold text-sm sm:text-base transition active:scale-95 flex flex-col items-center justify-center
             ${isSelected
               ? 'bg-[#E07A22] border-[#F5EFE6] text-[#14110F] shadow-lg amber-glow'
@@ -1025,31 +909,22 @@
         `;
       }).join('');
 
-      // Update Vibe Box & Header Summary
       const keyName = `${SHORT_NOTES[state.keyIndex]} ${state.mode === 'major' ? 'Major' : 'Minor'}`;
-      const headerSummary = document.getElementById('headerSummary');
-      if (headerSummary) {
-        headerSummary.textContent = `Key of ${keyName} • ${state.mode === 'major' ? 'Bright & Uplifting' : 'Moody & Soulful'}`;
-      }
-
-      const patternKeyBadge = document.getElementById('patternKeyBadge');
-      if (patternKeyBadge) {
-        patternKeyBadge.textContent = keyName;
-      }
+      document.getElementById('headerSummary').textContent =
+        `Key of ${keyName} • ${state.mode === 'major' ? 'Bright & Uplifting' : 'Moody & Soulful'}`;
+      document.getElementById('patternKeyBadge').textContent = keyName;
 
       const vibeIcon = document.getElementById('vibeIcon');
       const vibeTitle = document.getElementById('vibeTitle');
       const vibeDesc = document.getElementById('vibeDesc');
-      if (vibeIcon && vibeTitle && vibeDesc) {
-        if (state.mode === 'major') {
-          vibeIcon.textContent = '✨';
-          vibeTitle.textContent = 'Bright, Open & Uplifting';
-          vibeDesc.textContent = 'Great for anthemic rock, feel-good pop, folk, and sunny acoustic strumming. Easy open chords ring out cleanly.';
-        } else {
-          vibeIcon.textContent = '🌙';
-          vibeTitle.textContent = 'Moody, Soulful & Emotional';
-          vibeDesc.textContent = 'Ideal for neo-soul, R&B, blues, indie ballads, and dramatic rock riffs.';
-        }
+      if (state.mode === 'major') {
+        vibeIcon.textContent = '✨';
+        vibeTitle.textContent = 'Bright, Open & Uplifting';
+        vibeDesc.textContent = 'Great for anthemic rock, feel-good pop, folk, and sunny acoustic strumming. Easy open chords ring out cleanly.';
+      } else {
+        vibeIcon.textContent = '🌙';
+        vibeTitle.textContent = 'Moody, Soulful & Emotional';
+        vibeDesc.textContent = 'Ideal for neo-soul, R&B, blues, indie ballads, and dramatic rock riffs.';
       }
     }
 
@@ -1063,7 +938,7 @@
       grid.innerHTML = voicings.map(v => {
         const isSelected = state.rootVoicingId === v.id;
         return `
-          <button onclick="selectRootVoicing('${v.id}')"
+          <button data-voicing-id="${v.id}"
             class="p-3 rounded-xl border-2 text-left transition active:scale-95 flex flex-col justify-between
             ${isSelected
               ? 'bg-[#E07A22]/25 border-[#E07A22] text-[#F5EFE6] shadow-md amber-glow'
@@ -1075,29 +950,17 @@
       }).join('');
 
       const chord = getRootChordData();
-      const diagramEl = document.getElementById('chordDiagramContainer');
-      if (diagramEl) diagramEl.innerHTML = renderChordDiagramSVG(chord);
-
-      const fretHintEl = document.getElementById('chordFretHint');
-      if (fretHintEl) {
-        fretHintEl.textContent = chord.startFret === 1 ? 'Open / Low Position Voicing' : `Starts on Fret ${chord.startFret}`;
-      }
-
-      const badgeEl = document.getElementById('selectedChordBadge');
-      if (badgeEl) badgeEl.textContent = chord.displayName;
-
-      const moodTagEl = document.getElementById('voicingMoodTag');
-      if (moodTagEl) moodTagEl.textContent = chord.mood;
-
-      const plainEl = document.getElementById('voicingPlainEnglish');
-      if (plainEl) plainEl.textContent = chord.plain;
-
-      const tipEl = document.getElementById('voicingFingerTip');
-      if (tipEl) tipEl.textContent = chord.tip;
+      document.getElementById('chordDiagramContainer').innerHTML = renderChordDiagramSVG(chord);
+      document.getElementById('chordFretHint').textContent =
+        chord.startFret === 1 ? 'Open / Low Position Voicing' : `Starts on Fret ${chord.startFret}`;
+      document.getElementById('selectedChordBadge').textContent = chord.displayName;
+      document.getElementById('voicingMoodTag').textContent = chord.mood;
+      document.getElementById('voicingPlainEnglish').textContent = chord.plain;
+      document.getElementById('voicingFingerTip').textContent = chord.tip;
     }
 
     // =========================================================================
-    // 6. STEP 2: PROGRESSION PATTERNS, CUSTOM BUILDER & LIVE GROOVE LOOP
+    // 6. STEP 2 RENDERERS & SEQUENCE PARSING
     // =========================================================================
     function applyPatternTemplate(patternId) {
       state.selectedPatternId = patternId;
@@ -1107,49 +970,34 @@
       const roles = DEGREE_ROLES[state.mode];
       const rootVoicing = ROOT_VOICINGS[state.mode].find(v => v.id === state.rootVoicingId);
 
-      state.progression = pattern.steps.map(step => {
-        let ext = step.extOverride;
-        if (ext === 'ROOT') {
-          ext = rootVoicing ? rootVoicing.suffix : roles[0].defaultExt;
-        }
-        return {
-          degreeIdx: step.degreeIdx,
-          ext: ext
-        };
-      });
+      state.progression = pattern.steps.map(step => ({
+        degreeIdx: step.degreeIdx,
+        ext: step.extOverride === 'ROOT'
+          ? (rootVoicing ? rootVoicing.suffix : roles[0].defaultExt)
+          : step.extOverride
+      }));
 
       const inputEl = document.getElementById('customPatternInput');
-      if (inputEl) {
-        inputEl.value = pattern.id;
-      }
+      if (inputEl) inputEl.value = pattern.id;
 
       renderSongPatternStep();
     }
 
-    // Parses user-typed Roman numerals or scale degrees like "ii v iv i" or "1 6 4 5"
     function parseRomanOrDegreeToken(rawToken) {
       const clean = rawToken.trim().replace(/^[b#♭♯]+/, '');
       if (!clean) return null;
 
       let degreeIdx = -1;
-      let explicitQuality = null; // 'min' | 'maj' | 'dim' | null
+      let explicitQuality = null;
       let explicitExt = null;
 
-      // Match Roman numerals (vii, vi, iv, v, iii, ii, i) longest first
       const romanMatch = clean.match(/^(vii|vi|iv|v|iii|ii|i)(.*)$/i);
       if (romanMatch) {
         const rom = romanMatch[1];
         const rest = romanMatch[2] || '';
-        const romLower = rom.toLowerCase();
         const map = { i: 0, ii: 1, iii: 2, iv: 3, v: 4, vi: 5, vii: 6 };
-        degreeIdx = map[romLower];
-
-        // Case sensitivity respects lowercase minor (e.g. "iv" -> minor, "V" -> major)
-        if (rom === rom.toLowerCase()) {
-          explicitQuality = 'min';
-        } else {
-          explicitQuality = 'maj';
-        }
+        degreeIdx = map[rom.toLowerCase()];
+        explicitQuality = rom === rom.toLowerCase() ? 'min' : 'maj';
 
         if (rest) {
           if (rest === '7' && explicitQuality === 'min') explicitExt = 'm7';
@@ -1158,7 +1006,6 @@
           else explicitExt = rest;
         }
       } else {
-        // Match numeric degrees 1-7 (e.g., "2 5 4 1" or "2m7")
         const numMatch = clean.match(/^([1-7])(.*)$/);
         if (numMatch) {
           degreeIdx = parseInt(numMatch[1], 10) - 1;
@@ -1185,8 +1032,7 @@
 
     function applyCustomSequenceInput() {
       const inputEl = document.getElementById('customPatternInput');
-      if (!inputEl) return;
-      const raw = inputEl.value.trim();
+      const raw = inputEl ? inputEl.value.trim() : '';
       if (!raw) {
         showToast('Enter a pattern like "ii v iv i" or tap degree buttons');
         return;
@@ -1227,8 +1073,7 @@
 
     function resolveSlotChord(slot) {
       const scalePcs = getScalePitchClasses();
-      const roles = DEGREE_ROLES[state.mode];
-      const roleInfo = roles[slot.degreeIdx];
+      const roleInfo = DEGREE_ROLES[state.mode][slot.degreeIdx];
       const chordRootPc = scalePcs[slot.degreeIdx];
       const chordRootName = SHORT_NOTES[chordRootPc];
       const intervals = getChordIntervalsFromExt(slot.ext, roleInfo.quality);
@@ -1247,46 +1092,47 @@
       };
     }
 
-    function renderSongPatternStep() {
+    function renderDegreeBuilder() {
+      const degreeGrid = document.getElementById('degreeBuilderGrid');
+      if (!degreeGrid) return;
       const scalePcs = getScalePitchClasses();
       const roles = DEGREE_ROLES[state.mode];
       const rootVoicing = ROOT_VOICINGS[state.mode].find(v => v.id === state.rootVoicingId);
 
-      // 0. Render Interactive Degree Builder Buttons (1–7 with exact notes in current key)
-      const degreeGrid = document.getElementById('degreeBuilderGrid');
-      if (degreeGrid) {
-        degreeGrid.innerHTML = scalePcs.map((pc, degIdx) => {
-          const role = roles[degIdx];
-          const rootNote = SHORT_NOTES[pc];
-          const defaultChord = `${rootNote}${degIdx === 0 && rootVoicing ? rootVoicing.suffix : role.defaultExt}`;
-          return `
-            <button onclick="appendDiatonicChord(${degIdx})"
-              class="p-2.5 rounded-xl bg-rig-card hover:bg-[#D9A05B]/20 border border-rig-border hover:border-[#D9A05B] text-center transition active:scale-95 flex flex-col items-center">
-              <span class="text-xs font-mono font-extrabold text-[#D9A05B]">${role.roman} <span class="text-[#8C7D6F]">(${role.deg})</span></span>
-              <span class="text-sm font-extrabold text-[#F5EFE6] mt-0.5">${defaultChord}</span>
-              <span class="text-[10px] text-[#B8A99A]">Root: ${rootNote}</span>
-            </button>
-          `;
-        }).join('');
-      }
+      degreeGrid.innerHTML = scalePcs.map((pc, degIdx) => {
+        const role = roles[degIdx];
+        const rootNote = SHORT_NOTES[pc];
+        const defaultChord = `${rootNote}${degIdx === 0 && rootVoicing ? rootVoicing.suffix : role.defaultExt}`;
+        return `
+          <button data-deg-idx="${degIdx}"
+            class="p-2.5 rounded-xl bg-rig-card hover:bg-[#D9A05B]/20 border border-rig-border hover:border-[#D9A05B] text-center transition active:scale-95 flex flex-col items-center">
+            <span class="text-xs font-mono font-extrabold text-[#D9A05B]">${role.roman} <span class="text-[#8C7D6F]">(${role.deg})</span></span>
+            <span class="text-sm font-extrabold text-[#F5EFE6] mt-0.5">${defaultChord}</span>
+            <span class="text-[10px] text-[#B8A99A]">Root: ${rootNote}</span>
+          </button>
+        `;
+      }).join('');
+    }
 
-      // 1. Center-Stage One-Tap Pattern Templates
+    function renderPatternTemplates() {
       const templatesGrid = document.getElementById('patternTemplatesGrid');
+      if (!templatesGrid) return;
+      const scalePcs = getScalePitchClasses();
+      const roles = DEGREE_ROLES[state.mode];
+      const rootVoicing = ROOT_VOICINGS[state.mode].find(v => v.id === state.rootVoicingId);
 
       templatesGrid.innerHTML = PROGRESSION_PATTERNS.map(p => {
         const isSelected = state.selectedPatternId === p.id;
-        // Generate live preview chord sequence for this key (e.g. "Dm7 → G7 → Cmaj7")
         const previewChords = p.steps.slice(0, 4).map(st => {
           const pc = scalePcs[st.degreeIdx];
-          let ext = st.extOverride;
-          if (ext === 'ROOT') {
-            ext = rootVoicing ? rootVoicing.suffix : roles[0].defaultExt;
-          }
+          const ext = st.extOverride === 'ROOT'
+            ? (rootVoicing ? rootVoicing.suffix : roles[0].defaultExt)
+            : st.extOverride;
           return `${SHORT_NOTES[pc]}${ext}`;
         }).join(' → ');
 
         return `
-          <button onclick="selectPattern('${p.id}')"
+          <button data-pattern-id="${p.id}"
             class="p-4 rounded-2xl border-2 text-left transition active:scale-95 flex flex-col justify-between space-y-2
             ${isSelected
               ? 'bg-[#E07A22]/25 border-[#E07A22] text-[#F5EFE6] shadow-lg amber-glow'
@@ -1314,9 +1160,31 @@
         state.selectedPatternId === 'custom' && state.customLabel
           ? state.customLabel
           : (activePattern ? activePattern.name : 'Custom');
+    }
 
-      // 2. Active Progression Slots
+    function getSlotCardClasses(idx, isInspected) {
+      const isPlayingHere = state.isPlaying && state.currentStepIndex === idx;
+      if (isPlayingHere) {
+        return 'cursor-pointer rounded-2xl border-2 p-3.5 transition-all flex flex-col justify-between space-y-3 bg-[#E07A22]/25 border-[#E07A22] scale-[1.01] amber-glow';
+      }
+      if (isInspected) {
+        return 'cursor-pointer rounded-2xl border-2 p-3.5 transition-all flex flex-col justify-between space-y-3 bg-rig-card border-[#D9A05B] shadow-md';
+      }
+      return 'cursor-pointer rounded-2xl border-2 p-3.5 transition-all flex flex-col justify-between space-y-3 bg-rig-card border-rig-border hover:border-[#6E5C4E]';
+    }
+
+    function syncSlotSelectionClasses() {
+      state.progression.forEach((_, idx) => {
+        const el = document.getElementById(`prog-slot-${idx}`);
+        if (!el) return;
+        el.className = getSlotCardClasses(idx, state.inspectedSlotIndex === idx);
+      });
+    }
+
+    function renderProgressionSlots() {
       const slotsGrid = document.getElementById('progressionSlotsGrid');
+      if (!slotsGrid) return;
+
       if (state.progression.length === 0) {
         slotsGrid.innerHTML = `
           <div class="col-span-full bg-[#16120F] border border-dashed border-rig-border rounded-2xl p-6 text-center space-y-2">
@@ -1324,72 +1192,61 @@
             <p class="text-xs text-[#B8A99A]">Tap any degree button above (like <span class="font-mono text-[#D9A05B]">ii</span>, <span class="font-mono text-[#D9A05B]">V</span>, <span class="font-mono text-[#D9A05B]">IV</span>, <span class="font-mono text-[#D9A05B]">I</span>) or type a pattern to start building.</p>
           </div>
         `;
-      } else {
-        slotsGrid.innerHTML = state.progression.map((slot, idx) => {
-          const resolved = resolveSlotChord(slot);
-          const isCurrentPlaying = state.isPlaying && state.currentStepIndex === idx;
-          const isInspected = state.inspectedSlotIndex === idx;
-
-          return `
-            <div id="prog-slot-${idx}" onclick="inspectSlot(${idx})"
-              class="cursor-pointer rounded-2xl border-2 p-3.5 transition-all flex flex-col justify-between space-y-3
-              ${isCurrentPlaying
-                ? 'bg-[#E07A22]/25 border-[#E07A22] scale-[1.01] amber-glow'
-                : isInspected
-                  ? 'bg-rig-card border-[#D9A05B] shadow-md'
-                  : 'bg-rig-card border-rig-border hover:border-[#6E5C4E]'}">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-[10px] font-mono uppercase tracking-wider text-[#B8A99A]">Bar ${idx + 1} • ${resolved.roman} (${resolved.role})</span>
-                    ${isInspected ? '<span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#D9A05B]/20 text-[#F2A65A]">DIAGRAM</span>' : ''}
-                  </div>
-                  <div class="text-2xl font-extrabold text-[#F5EFE6] mt-0.5">${resolved.displayName}</div>
-                  <!-- Exact Required Notes Badge Strip -->
-                  <div class="flex flex-wrap items-center gap-1 mt-1.5">
-                    <span class="text-[10px] font-semibold text-[#B8A99A] mr-0.5">Notes:</span>
-                    ${resolved.noteNames.map((n, nIdx) => `
-                      <span class="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold ${nIdx === 0 ? 'bg-[#E07A22]/30 text-[#F5EFE6] border border-[#E07A22]/60' : 'bg-[#16120F] text-[#D6C9B8] border border-rig-border'}">${n}</span>
-                    `).join('')}
-                  </div>
-                </div>
-                <div class="flex items-center gap-1" onclick="event.stopPropagation()">
-                  <button onclick="auditionSlot(${idx})" title="Strum chord" class="w-8 h-8 rounded-lg bg-[#E07A22]/25 hover:bg-[#E07A22]/35 text-[#F2A65A] flex items-center justify-center text-xs font-bold">
-                    ▶
-                  </button>
-                  ${state.progression.length > 1 ? `
-                    <button onclick="removeProgressionBar(${idx})" title="Remove bar" class="w-8 h-8 rounded-lg bg-[#16120F] hover:bg-[#C84B31]/25 text-[#A89A8A] hover:text-[#F5EFE6] flex items-center justify-center text-xs font-bold">
-                      ✕
-                    </button>` : ''}
-                </div>
-              </div>
-
-              <!-- Quick Chord Voicing Flavor Swapper -->
-              <div onclick="event.stopPropagation()">
-                <div class="text-[10px] text-[#B8A99A] mb-1">Choose Chord Voicing for ${resolved.chordRootName}:</div>
-                <div class="flex flex-wrap gap-1">
-                  ${SLOT_VARIATIONS.map(v => {
-                    const targetExt = resolveVariationExt(v.ext, slot.degreeIdx);
-                    const isActiveExt = slot.ext === targetExt;
-                    return `
-                      <button onclick="changeSlotExtension(${idx}, '${v.ext}')"
-                        class="px-2 py-1 rounded text-[10px] font-mono font-bold transition
-                        ${isActiveExt
-                          ? 'bg-[#D9A05B] text-[#14110F]'
-                          : 'bg-[#16120F] text-[#D6C9B8] hover:text-[#F5EFE6] border border-rig-border'}">
-                        ${v.label}
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
+        return;
       }
 
-      // 3. Render Per-Slot Chord Diagram & Note Inspector
-      renderSlotInspector();
+      slotsGrid.innerHTML = state.progression.map((slot, idx) => {
+        const resolved = resolveSlotChord(slot);
+        const isInspected = state.inspectedSlotIndex === idx;
+
+        return `
+          <div id="prog-slot-${idx}" data-slot-inspect="${idx}" class="${getSlotCardClasses(idx, isInspected)}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-[#B8A99A]">Bar ${idx + 1} • ${resolved.roman} (${resolved.role})</span>
+                  ${isInspected ? '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#D9A05B]/20 text-[#F2A65A]">DIAGRAM</span>' : ''}
+                </div>
+                <div class="text-2xl font-extrabold text-[#F5EFE6] mt-0.5">${resolved.displayName}</div>
+                <div class="flex flex-wrap items-center gap-1 mt-1.5">
+                  <span class="text-[10px] font-semibold text-[#B8A99A] mr-0.5">Notes:</span>
+                  ${resolved.noteNames.map((n, nIdx) => `
+                    <span class="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold ${nIdx === 0 ? 'bg-[#E07A22]/30 text-[#F5EFE6] border border-[#E07A22]/60' : 'bg-[#16120F] text-[#D6C9B8] border border-rig-border'}">${n}</span>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button data-audition-idx="${idx}" title="Strum chord" class="w-8 h-8 rounded-lg bg-[#E07A22]/25 hover:bg-[#E07A22]/35 text-[#F2A65A] flex items-center justify-center text-xs font-bold">
+                  ▶
+                </button>
+                ${state.progression.length > 1 ? `
+                  <button data-remove-idx="${idx}" title="Remove bar" class="w-8 h-8 rounded-lg bg-[#16120F] hover:bg-[#C84B31]/25 text-[#A89A8A] hover:text-[#F5EFE6] flex items-center justify-center text-xs font-bold">
+                    ✕
+                  </button>` : ''}
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[10px] text-[#B8A99A] mb-1">Choose Chord Voicing for ${resolved.chordRootName}:</div>
+              <div class="flex flex-wrap gap-1">
+                ${SLOT_VARIATIONS.map(v => {
+                  const targetExt = resolveVariationExt(v.ext, slot.degreeIdx);
+                  const isActiveExt = slot.ext === targetExt;
+                  return `
+                    <button data-slot-idx="${idx}" data-var-code="${v.ext}"
+                      class="px-2 py-1 rounded text-[10px] font-mono font-bold transition
+                      ${isActiveExt
+                        ? 'bg-[#D9A05B] text-[#14110F]'
+                        : 'bg-[#16120F] text-[#D6C9B8] hover:text-[#F5EFE6] border border-rig-border'}">
+                      ${v.label}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderSlotInspector() {
@@ -1422,31 +1279,24 @@
         `Play ${resolved.displayName} using the notes ${resolved.noteNames.join(' – ')}. Try switching between Triad, 7th, 9th, sus2, or add9 on Bar ${safeIdx + 1} to shape the mood.`;
     }
 
-    function inspectSlot(idx) {
-      state.inspectedSlotIndex = idx;
-      renderSongPatternStep();
-      auditionSlot(idx);
+    function renderSongPatternStep() {
+      renderDegreeBuilder();
+      renderPatternTemplates();
+      renderProgressionSlots();
+      renderSlotInspector();
     }
 
     function resolveVariationExt(varCode, degreeIdx) {
       const role = DEGREE_ROLES[state.mode][degreeIdx];
-      if (varCode === 'AUTO') {
-        return role.quality === 'min' ? 'm' : (role.quality === 'dim' ? 'm7b5' : '');
-      }
-      if (varCode === '7_AUTO') {
-        return role.quality === 'min' ? 'm7' : (role.quality === 'dim' ? 'm7b5' : '7');
-      }
-      if (varCode === '9_AUTO') {
-        return role.quality === 'min' ? 'm9' : 'maj9';
-      }
-      if (varCode === '6_AUTO') {
-        return role.quality === 'min' ? 'm6' : '6';
-      }
+      if (varCode === 'AUTO') return role.quality === 'min' ? 'm' : (role.quality === 'dim' ? 'm7b5' : '');
+      if (varCode === '7_AUTO') return role.quality === 'min' ? 'm7' : (role.quality === 'dim' ? 'm7b5' : '7');
+      if (varCode === '9_AUTO') return role.quality === 'min' ? 'm9' : 'maj9';
+      if (varCode === '6_AUTO') return role.quality === 'min' ? 'm6' : '6';
       return varCode;
     }
 
     // =========================================================================
-    // 7. INTERACTIVE HANDLERS & GROOVE TRANSPORT
+    // 7. INTERACTIVE HANDLERS & LOOKAHEAD GROOVE LOOP
     // =========================================================================
     function switchStep(stepNum) {
       state.step = stepNum;
@@ -1492,7 +1342,6 @@
         btnMajor.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-[#A89A8A] hover:text-[#F5EFE6]';
       }
 
-      // Auto-select fitting progression if needed
       if (mode === 'minor' && state.selectedPatternId === 'I-V-vi-IV') {
         state.selectedPatternId = 'i-bVII-bVI-V';
       } else if (mode === 'major' && state.selectedPatternId === 'i-bVII-bVI-V') {
@@ -1517,18 +1366,18 @@
       playChordMidiNotes(chord.midiNotes, style, 1.8);
     }
 
-    function selectPattern(patternId) {
-      applyPatternTemplate(patternId);
-      if (state.progression.length > 0) {
-        auditionSlot(0);
-      }
-    }
-
     function auditionSlot(idx) {
       const slot = state.progression[idx];
       if (!slot) return;
       const resolved = resolveSlotChord(slot);
       playChordMidiNotes(resolved.midiNotes, 'strum', 1.6);
+    }
+
+    function inspectSlot(idx) {
+      state.inspectedSlotIndex = idx;
+      renderProgressionSlots();
+      renderSlotInspector();
+      auditionSlot(idx);
     }
 
     function changeSlotExtension(idx, varCode) {
@@ -1539,7 +1388,9 @@
       if (state.selectedPatternId !== 'custom') {
         state.selectedPatternId = 'custom';
       }
-      renderSongPatternStep();
+      renderPatternTemplates();
+      renderProgressionSlots();
+      renderSlotInspector();
       auditionSlot(idx);
     }
 
@@ -1560,12 +1411,10 @@
       const inputEl = document.getElementById('customPatternInput');
       if (inputEl) inputEl.value = state.customLabel;
 
-      renderSongPatternStep();
+      renderPatternTemplates();
+      renderProgressionSlots();
+      renderSlotInspector();
       auditionSlot(state.progression.length - 1);
-    }
-
-    function addProgressionBar() {
-      appendDiatonicChord(0);
     }
 
     function removeProgressionBar(idx) {
@@ -1574,15 +1423,74 @@
       state.selectedPatternId = 'custom';
       state.customLabel = state.progression.map(s => DEGREE_ROLES[state.mode][s.degreeIdx].roman).join(' – ');
       state.inspectedSlotIndex = Math.max(0, Math.min(state.inspectedSlotIndex, state.progression.length - 1));
-      renderSongPatternStep();
+      renderPatternTemplates();
+      renderProgressionSlots();
+      renderSlotInspector();
     }
 
     function updateBpm(val) {
       state.bpm = parseInt(val, 10);
       document.getElementById('bpmReadout').textContent = `${state.bpm} BPM`;
-      if (state.isPlaying) {
-        stopGrooveLoop();
-        startGrooveLoop();
+    }
+
+    function updateVisualBeat(beatIdx, stepIdx) {
+      const leds = document.querySelectorAll('.beat-led');
+      leds.forEach((led, i) => {
+        led.className = i === beatIdx
+          ? 'beat-led w-3.5 h-3.5 rounded-full bg-[#C84B31] border border-[#F5EFE6]/70 scale-125 jewel-led transition-all'
+          : 'beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all';
+      });
+      syncSlotSelectionClasses(stepIdx);
+    }
+
+    function scheduleBeatEvent(stepIdx, beatIdx, time) {
+      const secondsPerBeat = 60 / state.bpm;
+      const hasBars = state.progression.length > 0;
+      const slot = hasBars ? state.progression[stepIdx % state.progression.length] : null;
+
+      if (beatIdx === 0) {
+        playGroovePercussionAt('kick', time);
+        if (slot) {
+          const resolved = resolveSlotChord(slot);
+          resolved.midiNotes.forEach((midi, nIdx) => {
+            playGuitarNoteAt(midi, time + nIdx * 0.038, secondsPerBeat * 3.6, 0.22);
+          });
+        }
+      } else if (beatIdx === 1) {
+        playGroovePercussionAt('rim', time);
+      } else if (beatIdx === 2) {
+        playGroovePercussionAt('kick', time);
+        if (slot) {
+          const resolved = resolveSlotChord(slot);
+          resolved.midiNotes.slice(-3).forEach((midi, nIdx) => {
+            playGuitarNoteAt(midi, time + nIdx * 0.038, secondsPerBeat * 1.8, 0.16);
+          });
+        }
+      } else if (beatIdx === 3) {
+        playGroovePercussionAt('rim', time);
+      }
+
+      const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
+      setTimeout(() => {
+        if (state.isPlaying) {
+          updateVisualBeat(beatIdx, stepIdx);
+        }
+      }, delayMs);
+    }
+
+    function runScheduler() {
+      if (!state.isPlaying || !audioCtx) return;
+      const secondsPerBeat = 60 / state.bpm;
+      const barCount = Math.max(1, state.progression.length);
+
+      while (nextNoteTime < audioCtx.currentTime + SCHEDULE_AHEAD_SEC) {
+        scheduleBeatEvent(state.currentStepIndex, state.currentBeat, nextNoteTime);
+        nextNoteTime += secondsPerBeat;
+        state.currentBeat++;
+        if (state.currentBeat >= 4) {
+          state.currentBeat = 0;
+          state.currentStepIndex = (state.currentStepIndex + 1) % barCount;
+        }
       }
     }
 
@@ -1595,106 +1503,50 @@
     }
 
     function startGrooveLoop() {
-      ensureAudioContext();
+      const ctx = ensureAudioContext();
       state.isPlaying = true;
       state.currentStepIndex = 0;
       state.currentBeat = 0;
+      nextNoteTime = ctx.currentTime + 0.02;
 
       document.getElementById('playGrooveIcon').textContent = '⏹';
       document.getElementById('playGrooveText').textContent = 'Stop Loop';
 
-      const beatMs = (60 / state.bpm) * 1000;
-
-      const tick = () => {
-        if (!state.isPlaying) return;
-
-        // Update visual oxblood jewel beat LEDs
-        const leds = document.querySelectorAll('.beat-led');
-        leds.forEach((led, i) => {
-          if (i === state.currentBeat) {
-            led.className = 'beat-led w-3.5 h-3.5 rounded-full bg-[#C84B31] border border-[#F5EFE6]/70 scale-125 jewel-led transition-all';
-          } else {
-            led.className = 'beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all';
-          }
-        });
-
-        // Beat 0 = chord strum + kick; Beat 1 = rim; Beat 2 = soft chord brush + kick; Beat 3 = rim
-        if (state.currentBeat === 0) {
-          playGroovePercussion('kick');
-          const slot = state.progression[state.currentStepIndex];
-          if (slot) {
-            const resolved = resolveSlotChord(slot);
-            playChordMidiNotes(resolved.midiNotes, 'strum', (beatMs / 1000) * 3.6);
-          }
-          highlightPlayingSlot(state.currentStepIndex);
-        } else if (state.currentBeat === 1) {
-          playGroovePercussion('rim');
-        } else if (state.currentBeat === 2) {
-          playGroovePercussion('kick');
-          const slot = state.progression[state.currentStepIndex];
-          if (slot) {
-            const resolved = resolveSlotChord(slot);
-            // Gentle upper-string brush on beat 3
-            const topStrings = resolved.midiNotes.slice(-3);
-            playChordMidiNotes(topStrings, 'strum', (beatMs / 1000) * 1.8);
-          }
-        } else if (state.currentBeat === 3) {
-          playGroovePercussion('rim');
-        }
-
-        state.currentBeat++;
-        if (state.currentBeat >= 4) {
-          state.currentBeat = 0;
-          state.currentStepIndex = (state.currentStepIndex + 1) % state.progression.length;
-        }
-      };
-
-      tick();
-      state.loopTimer = setInterval(tick, beatMs);
+      runScheduler();
+      schedulerTimer = setInterval(runScheduler, LOOKAHEAD_MS);
     }
 
     function stopGrooveLoop() {
       state.isPlaying = false;
-      clearInterval(state.loopTimer);
+      clearInterval(schedulerTimer);
+      schedulerTimer = null;
       state.currentStepIndex = -1;
+      state.currentBeat = 0;
+
       document.getElementById('playGrooveIcon').textContent = '▶';
       document.getElementById('playGrooveText').textContent = 'Play Groove Loop';
 
       document.querySelectorAll('.beat-led').forEach(led => {
         led.className = 'beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all';
       });
-      renderSongPatternStep();
-    }
-
-    function highlightPlayingSlot(activeIdx) {
-      state.progression.forEach((_, idx) => {
-        const el = document.getElementById(`prog-slot-${idx}`);
-        if (!el) return;
-        if (idx === activeIdx) {
-          el.classList.add('bg-[#E07A22]/25', 'border-[#E07A22]', 'scale-[1.02]', 'amber-glow');
-          el.classList.remove('bg-rig-card', 'border-rig-border');
-        } else {
-          el.classList.remove('bg-[#E07A22]/25', 'border-[#E07A22]', 'scale-[1.02]', 'amber-glow');
-          el.classList.add('bg-rig-card', 'border-rig-border');
-        }
-      });
+      syncSlotSelectionClasses();
     }
 
     // =========================================================================
-    // 8. RESET & TOAST NOTIFICATIONS
+    // 8. RESET, TOAST & EVENT WIRING
     // =========================================================================
     function resetSongRig() {
-      if (state.isPlaying) {
-        stopGrooveLoop();
-      }
+      if (state.isPlaying) stopGrooveLoop();
       state.keyIndex = 0;
       state.mode = 'major';
       state.rootVoicingId = 'maj7';
       state.selectedPatternId = 'ii-V-I';
+      state.customLabel = '';
       state.bpm = 96;
 
       document.getElementById('bpmSlider').value = 96;
       document.getElementById('bpmReadout').textContent = '96 BPM';
+      document.getElementById('customPatternInput').value = '';
 
       const btnMajor = document.getElementById('btnModeMajor');
       const btnMinor = document.getElementById('btnModeMinor');
@@ -1721,14 +1573,84 @@
       }, 2200);
     }
 
-    // =========================================================================
-    // 9. INITIALIZATION ON WINDOW LOAD
-    // =========================================================================
-    window.onload = function () {
+    function bindEvents() {
+      document.getElementById('btnHeaderStrum').addEventListener('click', () => strumCurrentRoot('strum'));
+      document.getElementById('btnHeaderReset').addEventListener('click', resetSongRig);
+      document.getElementById('btnTestPluck').addEventListener('click', testGuitarTone);
+      document.getElementById('btnPickRoot').addEventListener('click', () => strumCurrentRoot('arpeggio'));
+      document.getElementById('btnStrumRootMain').addEventListener('click', () => strumCurrentRoot('strum'));
+      document.getElementById('btnGoToStep2').addEventListener('click', () => switchStep(2));
+      document.getElementById('btnBackToStep1').addEventListener('click', () => switchStep(1));
+      document.getElementById('btnClearBars').addEventListener('click', clearCustomProgression);
+      document.getElementById('btnBuildSequence').addEventListener('click', applyCustomSequenceInput);
+      document.getElementById('btnPlayGroove').addEventListener('click', toggleGroovePlay);
+      document.getElementById('btnAddBar').addEventListener('click', () => appendDiatonicChord(0));
+      document.getElementById('btnStrumInspectedBar').addEventListener('click', () => auditionSlot(state.inspectedSlotIndex));
+      document.getElementById('bpmSlider').addEventListener('input', (e) => updateBpm(e.target.value));
+
+      document.getElementById('customPatternInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') applyCustomSequenceInput();
+      });
+
+      document.querySelectorAll('[data-step]').forEach(btn => {
+        btn.addEventListener('click', () => switchStep(parseInt(btn.dataset.step, 10)));
+      });
+
+      document.getElementById('btnModeMajor').addEventListener('click', () => setMode('major'));
+      document.getElementById('btnModeMinor').addEventListener('click', () => setMode('minor'));
+
+      document.getElementById('keyGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-key-idx]');
+        if (btn) selectKey(parseInt(btn.dataset.keyIdx, 10));
+      });
+
+      document.getElementById('voicingGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-voicing-id]');
+        if (btn) selectRootVoicing(btn.dataset.voicingId);
+      });
+
+      document.getElementById('degreeBuilderGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-deg-idx]');
+        if (btn) appendDiatonicChord(parseInt(btn.dataset.degIdx, 10));
+      });
+
+      document.getElementById('patternTemplatesGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pattern-id]');
+        if (btn) {
+          applyPatternTemplate(btn.dataset.patternId);
+          if (state.progression.length > 0) auditionSlot(0);
+        }
+      });
+
+      document.getElementById('progressionSlotsGrid').addEventListener('click', (e) => {
+        const auditionBtn = e.target.closest('[data-audition-idx]');
+        if (auditionBtn) {
+          auditionSlot(parseInt(auditionBtn.dataset.auditionIdx, 10));
+          return;
+        }
+        const removeBtn = e.target.closest('[data-remove-idx]');
+        if (removeBtn) {
+          removeProgressionBar(parseInt(removeBtn.dataset.removeIdx, 10));
+          return;
+        }
+        const varBtn = e.target.closest('[data-slot-idx][data-var-code]');
+        if (varBtn) {
+          changeSlotExtension(parseInt(varBtn.dataset.slotIdx, 10), varBtn.dataset.varCode);
+          return;
+        }
+        const slotCard = e.target.closest('[data-slot-inspect]');
+        if (slotCard) {
+          inspectSlot(parseInt(slotCard.dataset.slotInspect, 10));
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
       renderKeyGrid();
       renderVoicingSelector();
       applyPatternTemplate('ii-V-I');
-    };
+    });
   </script>
 </body>
 </html>

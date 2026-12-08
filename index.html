@@ -326,7 +326,7 @@
               <span>Your Progression Timeline</span>
               <span id="activePatternBadge" class="text-xs font-mono px-2 py-0.5 rounded bg-[#E07A22]/20 text-[#F2A65A] border border-[#E07A22]/40">ii – V – I</span>
             </h3>
-            <p class="text-xs text-[#B8A99A]">Each card shows the exact notes required and lets you customize the chord voicing & diagram.</p>
+            <p class="text-xs text-[#B8A99A]">Tap any card to inspect its fretboard shape, duplicate or reorder bars, and customize voicings.</p>
           </div>
 
           <!-- Groove Transport Controls -->
@@ -341,30 +341,45 @@
           </div>
         </div>
 
-        <!-- Tempo & Jewel LED Control Strip -->
-        <div class="bg-[#16120F] border border-rig-border rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-3 flex-1">
-            <span class="text-xs font-bold text-[#B8A99A] shrink-0">TEMPO</span>
-            <input type="range" id="bpmSlider" min="65" max="155" value="96" class="w-full" />
-            <span id="bpmReadout" class="font-mono text-sm font-extrabold text-[#F2A65A] w-16 text-right shrink-0">96 BPM</span>
+        <!-- Tempo, Groove Feel & Jewel LED Control Strip -->
+        <div class="bg-[#16120F] border border-rig-border rounded-xl p-3 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-1">
+              <span class="text-xs font-bold text-[#B8A99A] shrink-0">TEMPO</span>
+              <input type="range" id="bpmSlider" min="65" max="155" value="96" class="w-full" />
+              <span id="bpmReadout" class="font-mono text-sm font-extrabold text-[#F2A65A] w-16 text-right shrink-0">96 BPM</span>
+            </div>
+
+            <!-- Vintage Jewel Beat LEDs -->
+            <div class="flex items-center justify-between sm:justify-end gap-2 border-t sm:border-t-0 pt-2 sm:pt-0 border-rig-border">
+              <span class="text-[11px] font-mono text-[#B8A99A] mr-1">BEAT:</span>
+              <div class="flex items-center gap-1.5" id="beatLeds">
+                <span class="beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all"></span>
+                <span class="beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all"></span>
+                <span class="beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all"></span>
+                <span class="beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all"></span>
+              </div>
+            </div>
           </div>
 
-          <!-- Vintage Jewel Beat LEDs -->
-          <div class="flex items-center justify-between sm:justify-end gap-2 border-t sm:border-t-0 pt-2 sm:pt-0 border-rig-border">
-            <span class="text-[11px] font-mono text-[#B8A99A] mr-1">BEAT:</span>
-            <div class="flex items-center gap-1.5" id="beatLeds">
-              <span class="beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all"></span>
-              <span class="beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all"></span>
-              <span class="beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all"></span>
-              <span class="beat-led w-3.5 h-3.5 rounded-full bg-[#382E27] border border-[#524338] transition-all"></span>
+          <!-- Groove Feel Selector -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-rig-border/80">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#B8A99A]">Groove Feel:</span>
+            <div id="grooveFeelGroup" class="grid grid-cols-3 gap-1.5 flex-1 sm:flex-initial">
+              <button data-feel="strum" class="feel-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#E07A22] text-[#14110F] transition">
+                🎸 Steady Strum
+              </button>
+              <button data-feel="arp" class="feel-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-rig-card text-[#D6C9B8] border border-rig-border hover:text-[#F5EFE6] transition">
+                ✨ Pick / Arp
+              </button>
+              <button data-feel="sparse" class="feel-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-rig-card text-[#D6C9B8] border border-rig-border hover:text-[#F5EFE6] transition">
+                🌙 Sparse Ballad
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Chord Progression Cards (Timeline) -->
-        <div id="progressionSlotsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-
-        <!-- Per-Slot Chord Diagram & Voicing Inspector Drawer -->
+        <!-- Per-Slot Chord Diagram & Voicing Inspector Drawer (Pinned above cards for immediate mobile visibility) -->
         <div id="slotInspectorPanel" class="bg-[#16120F] border border-[#E07A22]/45 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
           <div class="sm:col-span-4 flex flex-col items-center justify-center bg-[#231914] border border-[#3B2A22] rounded-xl p-2.5 shadow-inner">
             <div id="slotDiagramContainer" class="w-full max-w-[165px]"></div>
@@ -376,19 +391,27 @@
                 <span id="slotInspectorTitle" class="px-3 py-1 rounded-lg bg-[#E07A22]/20 border border-[#E07A22]/50 text-[#F5EFE6] font-mono font-extrabold text-base">Bar 1: Dm7</span>
                 <span id="slotInspectorDegree" class="text-xs font-mono text-[#F2A65A] bg-[#D9A05B]/15 border border-[#D9A05B]/30 px-2.5 py-1 rounded-full">ii • Step Up</span>
               </div>
-              <button id="btnStrumInspectedBar" class="px-3 py-1.5 rounded-lg bg-[#E07A22] hover:bg-[#EA8833] text-[#14110F] font-extrabold text-xs active:scale-95">
-                ▶ Strum Bar
-              </button>
+              <div class="flex items-center gap-1.5">
+                <button id="btnPickInspectedBar" class="px-2.5 py-1.5 rounded-lg bg-rig-card hover:bg-[#362D27] border border-rig-border text-[#F5EFE6] font-bold text-xs active:scale-95">
+                  🎸 Pick
+                </button>
+                <button id="btnStrumInspectedBar" class="px-3 py-1.5 rounded-lg bg-[#E07A22] hover:bg-[#EA8833] text-[#14110F] font-extrabold text-xs active:scale-95">
+                  ▶ Strum Bar
+                </button>
+              </div>
             </div>
             <div class="bg-rig-card rounded-xl p-3 border border-rig-border">
               <div class="text-[11px] font-bold uppercase tracking-wider text-[#D9A05B] mb-1">Exact Notes in This Chord</div>
               <div id="slotInspectorNotes" class="flex flex-wrap gap-1.5"></div>
             </div>
             <p id="slotInspectorTip" class="text-xs text-[#D6C9B8] leading-relaxed">
-              Tap any bar card above to inspect its exact fretboard shape and notes, or swap its voicing buttons to hear different colors.
+              Tap any bar card below to inspect its exact fretboard shape and notes, or swap its voicing buttons to hear different colors.
             </p>
           </div>
         </div>
+
+        <!-- Chord Progression Cards (Timeline) -->
+        <div id="progressionSlotsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
       </div>
     </section>
 
@@ -551,15 +574,15 @@
     ];
 
     const SLOT_VARIATIONS = [
-      { label: 'Triad', ext: 'AUTO' },
-      { label: '7th', ext: '7_AUTO' },
-      { label: 'Maj7', ext: 'maj7' },
-      { label: 'm7', ext: 'm7' },
-      { label: '9th', ext: '9_AUTO' },
-      { label: 'sus2', ext: 'sus2' },
-      { label: 'sus4', ext: 'sus4' },
-      { label: 'add9', ext: 'add9' },
-      { label: '6th', ext: '6_AUTO' }
+      { label: 'Triad', ext: 'AUTO', hint: 'Clean, direct triad—keeps the rhythm punchy and uncluttered.' },
+      { label: '7th', ext: '7_AUTO', hint: 'Adds smooth soul/blues motion that leads naturally into the next bar.' },
+      { label: 'Maj7', ext: 'maj7', hint: 'Adds lush, nostalgic warmth—great for sustained chords.' },
+      { label: 'm7', ext: 'm7', hint: 'Softens the chord into a silky, laid-back neo-soul pocket.' },
+      { label: '9th', ext: '9_AUTO', hint: 'Stacks a rich upper color note on top for modern R&B/jazz shimmer.' },
+      { label: 'sus2', ext: 'sus2', hint: 'Opens up the middle of the chord for an airy, ringing chime.' },
+      { label: 'sus4', ext: 'sus4', hint: 'Creates rhythmic lift and anticipation—try resolving it back to a triad.' },
+      { label: 'add9', ext: 'add9', hint: 'Keeps full triad weight while adding a bright, ringing bell note.' },
+      { label: '6th', ext: '6_AUTO', hint: 'Adds warm vintage Motown/surf-rock sweetness without dominant tension.' }
     ];
 
     // =========================================================================
@@ -575,6 +598,7 @@
       progression: [],
       inspectedSlotIndex: 0,
       bpm: 96,
+      grooveFeel: 'strum', // 'strum' | 'arp' | 'sparse'
       isPlaying: false,
       currentStepIndex: -1,
       currentBeat: 0
@@ -589,6 +613,7 @@
     let masterBus = null;
     let schedulerTimer = null;
     let nextNoteTime = 0;
+    let lastAuditionTimestamp = 0;
 
     const LOOKAHEAD_MS = 25;
     const SCHEDULE_AHEAD_SEC = 0.12;
@@ -698,6 +723,10 @@
     }
 
     function playChordMidiNotes(midiNotes, style = 'strum', duration = 1.8) {
+      const nowMs = performance.now();
+      if (nowMs - lastAuditionTimestamp < 75) return;
+      lastAuditionTimestamp = nowMs;
+
       const ctx = ensureAudioContext();
       const baseTime = ctx.currentTime + 0.01;
       const gap = style === 'arpeggio' ? 0.14 : 0.038;
@@ -813,8 +842,9 @@
       const activeFrets = frets.filter(f => f > 0);
       const minActive = activeFrets.length ? Math.min(...activeFrets) : 0;
       const startFret = minActive > 3 ? minActive : 1;
+      const bassStringLabel = bassString === 0 ? '6th-String Root' : '5th-String Root';
 
-      const result = { frets, midiNotes, startFret, bassString, rootPitchClass };
+      const result = { frets, midiNotes, startFret, bassString, bassStringLabel, rootPitchClass };
       voicingCache.set(cacheKey, result);
       return result;
     }
@@ -952,7 +982,7 @@
       const chord = getRootChordData();
       document.getElementById('chordDiagramContainer').innerHTML = renderChordDiagramSVG(chord);
       document.getElementById('chordFretHint').textContent =
-        chord.startFret === 1 ? 'Open / Low Position Voicing' : `Starts on Fret ${chord.startFret}`;
+        chord.startFret === 1 ? `Open / Low • ${chord.bassStringLabel}` : `Fret ${chord.startFret} • ${chord.bassStringLabel}`;
       document.getElementById('selectedChordBadge').textContent = chord.displayName;
       document.getElementById('voicingMoodTag').textContent = chord.mood;
       document.getElementById('voicingPlainEnglish').textContent = chord.plain;
@@ -962,6 +992,23 @@
     // =========================================================================
     // 6. STEP 2 RENDERERS & SEQUENCE PARSING
     // =========================================================================
+    function syncProgressionWithKeyOrRoot() {
+      const rootVoicing = ROOT_VOICINGS[state.mode].find(v => v.id === state.rootVoicingId);
+      if (state.selectedPatternId !== 'custom') {
+        applyPatternTemplate(state.selectedPatternId);
+        return;
+      }
+      // Keep custom degree sequence intact while updating degree-1 root flavor to match Step 1
+      if (rootVoicing && state.progression.length > 0) {
+        state.progression.forEach(slot => {
+          if (slot.degreeIdx === 0 && slot.followRoot) {
+            slot.ext = rootVoicing.suffix;
+          }
+        });
+      }
+      renderSongPatternStep();
+    }
+
     function applyPatternTemplate(patternId) {
       state.selectedPatternId = patternId;
       state.customLabel = '';
@@ -972,6 +1019,7 @@
 
       state.progression = pattern.steps.map(step => ({
         degreeIdx: step.degreeIdx,
+        followRoot: step.extOverride === 'ROOT',
         ext: step.extOverride === 'ROOT'
           ? (rootVoicing ? rootVoicing.suffix : roles[0].defaultExt)
           : step.extOverride
@@ -1019,15 +1067,21 @@
       const rootVoicing = ROOT_VOICINGS[state.mode].find(v => v.id === state.rootVoicingId);
 
       let finalExt = role.defaultExt;
+      let followRoot = false;
       if (explicitExt !== null) {
         finalExt = explicitExt;
       } else if (explicitQuality === 'min') {
-        finalExt = degreeIdx === 0 && state.mode === 'minor' && rootVoicing ? rootVoicing.suffix : 'm7';
+        followRoot = degreeIdx === 0 && state.mode === 'minor';
+        finalExt = followRoot && rootVoicing ? rootVoicing.suffix : 'm7';
       } else if (explicitQuality === 'maj') {
-        finalExt = degreeIdx === 0 && state.mode === 'major' && rootVoicing ? rootVoicing.suffix : '';
+        followRoot = degreeIdx === 0 && state.mode === 'major';
+        finalExt = followRoot && rootVoicing ? rootVoicing.suffix : '';
+      } else if (degreeIdx === 0 && rootVoicing) {
+        followRoot = true;
+        finalExt = rootVoicing.suffix;
       }
 
-      return { degreeIdx, ext: finalExt };
+      return { degreeIdx, ext: finalExt, followRoot };
     }
 
     function applyCustomSequenceInput() {
@@ -1040,9 +1094,11 @@
 
       const tokens = raw.split(/[\s,\-–—→|]+/).filter(Boolean);
       const parsed = [];
+      const skipped = [];
       for (const tok of tokens) {
         const slot = parseRomanOrDegreeToken(tok);
         if (slot) parsed.push(slot);
+        else skipped.push(tok);
       }
 
       if (parsed.length === 0) {
@@ -1052,12 +1108,13 @@
 
       state.progression = parsed.slice(0, 8);
       state.selectedPatternId = 'custom';
-      state.customLabel = tokens.slice(0, 8).join(' – ');
+      state.customLabel = state.progression.map(s => DEGREE_ROLES[state.mode][s.degreeIdx].roman).join(' – ');
       state.inspectedSlotIndex = 0;
 
       renderSongPatternStep();
       auditionSlot(0);
-      showToast(`Built custom ${state.progression.length}-bar progression!`);
+      const skippedNote = skipped.length ? ` (skipped "${skipped.join(', ')}")` : '';
+      showToast(`Built ${state.progression.length}-bar progression${skippedNote}`);
     }
 
     function clearCustomProgression() {
@@ -1162,8 +1219,8 @@
           : (activePattern ? activePattern.name : 'Custom');
     }
 
-    function getSlotCardClasses(idx, isInspected) {
-      const isPlayingHere = state.isPlaying && state.currentStepIndex === idx;
+    function getSlotCardClasses(idx, isInspected, playingStepIdx = state.currentStepIndex) {
+      const isPlayingHere = state.isPlaying && playingStepIdx === idx;
       if (isPlayingHere) {
         return 'cursor-pointer rounded-2xl border-2 p-3.5 transition-all flex flex-col justify-between space-y-3 bg-[#E07A22]/25 border-[#E07A22] scale-[1.01] amber-glow';
       }
@@ -1173,11 +1230,11 @@
       return 'cursor-pointer rounded-2xl border-2 p-3.5 transition-all flex flex-col justify-between space-y-3 bg-rig-card border-rig-border hover:border-[#6E5C4E]';
     }
 
-    function syncSlotSelectionClasses() {
+    function syncSlotSelectionClasses(playingStepIdx = state.currentStepIndex) {
       state.progression.forEach((_, idx) => {
         const el = document.getElementById(`prog-slot-${idx}`);
         if (!el) return;
-        el.className = getSlotCardClasses(idx, state.inspectedSlotIndex === idx);
+        el.className = getSlotCardClasses(idx, state.inspectedSlotIndex === idx, playingStepIdx);
       });
     }
 
@@ -1195,6 +1252,7 @@
         return;
       }
 
+      const len = state.progression.length;
       slotsGrid.innerHTML = state.progression.map((slot, idx) => {
         const resolved = resolveSlotChord(slot);
         const isInspected = state.inspectedSlotIndex === idx;
@@ -1205,7 +1263,7 @@
               <div>
                 <div class="flex items-center gap-1.5">
                   <span class="text-[10px] font-mono uppercase tracking-wider text-[#B8A99A]">Bar ${idx + 1} • ${resolved.roman} (${resolved.role})</span>
-                  ${isInspected ? '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#D9A05B]/20 text-[#F2A65A]">DIAGRAM</span>' : ''}
+                  ${isInspected ? '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#D9A05B]/20 text-[#F2A65A]">INSPECTING</span>' : ''}
                 </div>
                 <div class="text-2xl font-extrabold text-[#F5EFE6] mt-0.5">${resolved.displayName}</div>
                 <div class="flex flex-wrap items-center gap-1 mt-1.5">
@@ -1216,11 +1274,23 @@
                 </div>
               </div>
               <div class="flex items-center gap-1">
-                <button data-audition-idx="${idx}" title="Strum chord" class="w-8 h-8 rounded-lg bg-[#E07A22]/25 hover:bg-[#E07A22]/35 text-[#F2A65A] flex items-center justify-center text-xs font-bold">
+                <button data-audition-idx="${idx}" title="Strum chord" class="w-7 h-7 rounded-lg bg-[#E07A22]/25 hover:bg-[#E07A22]/35 text-[#F2A65A] flex items-center justify-center text-xs font-bold">
                   ▶
                 </button>
-                ${state.progression.length > 1 ? `
-                  <button data-remove-idx="${idx}" title="Remove bar" class="w-8 h-8 rounded-lg bg-[#16120F] hover:bg-[#C84B31]/25 text-[#A89A8A] hover:text-[#F5EFE6] flex items-center justify-center text-xs font-bold">
+                ${idx > 0 ? `
+                  <button data-move-idx="${idx}" data-move-dir="-1" title="Move bar left" class="w-7 h-7 rounded-lg bg-[#16120F] hover:bg-[#362D27] text-[#B8A99A] hover:text-[#F5EFE6] flex items-center justify-center text-[11px] font-bold">
+                    ◀
+                  </button>` : ''}
+                ${idx < len - 1 ? `
+                  <button data-move-idx="${idx}" data-move-dir="1" title="Move bar right" class="w-7 h-7 rounded-lg bg-[#16120F] hover:bg-[#362D27] text-[#B8A99A] hover:text-[#F5EFE6] flex items-center justify-center text-[11px] font-bold">
+                    ▶
+                  </button>` : ''}
+                ${len < 8 ? `
+                  <button data-dup-idx="${idx}" title="Duplicate bar" class="w-7 h-7 rounded-lg bg-[#16120F] hover:bg-[#362D27] text-[#D9A05B] hover:text-[#F5EFE6] flex items-center justify-center text-xs font-bold">
+                    ⧉
+                  </button>` : ''}
+                ${len > 1 ? `
+                  <button data-remove-idx="${idx}" title="Remove bar" class="w-7 h-7 rounded-lg bg-[#16120F] hover:bg-[#C84B31]/25 text-[#A89A8A] hover:text-[#F5EFE6] flex items-center justify-center text-xs font-bold">
                     ✕
                   </button>` : ''}
               </div>
@@ -1249,6 +1319,11 @@
       }).join('');
     }
 
+    function getVoicingGrooveHint(slot) {
+      const matched = SLOT_VARIATIONS.find(v => resolveVariationExt(v.ext, slot.degreeIdx) === slot.ext);
+      return matched ? matched.hint : 'Dial in the voicing buttons below to shape how this bar sits in your mix.';
+    }
+
     function renderSlotInspector() {
       const panel = document.getElementById('slotInspectorPanel');
       if (!panel) return;
@@ -1265,7 +1340,9 @@
 
       document.getElementById('slotDiagramContainer').innerHTML = renderChordDiagramSVG(resolved.voicing);
       document.getElementById('slotFretHint').textContent =
-        resolved.voicing.startFret === 1 ? `Bar ${safeIdx + 1} • Open / Low Position` : `Bar ${safeIdx + 1} • Fret ${resolved.voicing.startFret}`;
+        resolved.voicing.startFret === 1
+          ? `Bar ${safeIdx + 1} • Open / ${resolved.voicing.bassStringLabel}`
+          : `Bar ${safeIdx + 1} • Fret ${resolved.voicing.startFret} (${resolved.voicing.bassStringLabel})`;
       document.getElementById('slotInspectorTitle').textContent = `Bar ${safeIdx + 1}: ${resolved.displayName}`;
       document.getElementById('slotInspectorDegree').textContent = `${resolved.roman} • ${resolved.role}`;
 
@@ -1276,7 +1353,7 @@
       `).join('');
 
       document.getElementById('slotInspectorTip').textContent =
-        `Play ${resolved.displayName} using the notes ${resolved.noteNames.join(' – ')}. Try switching between Triad, 7th, 9th, sus2, or add9 on Bar ${safeIdx + 1} to shape the mood.`;
+        `${getVoicingGrooveHint(slot)} Target notes: ${resolved.noteNames.join(' – ')}.`;
     }
 
     function renderSongPatternStep() {
@@ -1324,7 +1401,7 @@
       state.keyIndex = idx;
       renderKeyGrid();
       renderVoicingSelector();
-      applyPatternTemplate(state.selectedPatternId);
+      syncProgressionWithKeyOrRoot();
       strumCurrentRoot('strum');
     }
 
@@ -1342,22 +1419,26 @@
         btnMajor.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-[#A89A8A] hover:text-[#F5EFE6]';
       }
 
+      let switchedPresetMsg = '';
       if (mode === 'minor' && state.selectedPatternId === 'I-V-vi-IV') {
         state.selectedPatternId = 'i-bVII-bVI-V';
+        switchedPresetMsg = ' • Loaded Minor Walkdown pattern';
       } else if (mode === 'major' && state.selectedPatternId === 'i-bVII-bVI-V') {
         state.selectedPatternId = 'ii-V-I';
+        switchedPresetMsg = ' • Loaded ii – V – I Turnaround';
       }
 
       renderKeyGrid();
       renderVoicingSelector();
-      applyPatternTemplate(state.selectedPatternId);
+      syncProgressionWithKeyOrRoot();
       strumCurrentRoot('strum');
+      showToast(`Switched to ${SHORT_NOTES[state.keyIndex]} ${mode === 'major' ? 'Major' : 'Minor'}${switchedPresetMsg}`);
     }
 
     function selectRootVoicing(voicingId) {
       state.rootVoicingId = voicingId;
       renderVoicingSelector();
-      applyPatternTemplate(state.selectedPatternId);
+      syncProgressionWithKeyOrRoot();
       strumCurrentRoot('strum');
     }
 
@@ -1366,11 +1447,11 @@
       playChordMidiNotes(chord.midiNotes, style, 1.8);
     }
 
-    function auditionSlot(idx) {
+    function auditionSlot(idx, style = 'strum') {
       const slot = state.progression[idx];
       if (!slot) return;
       const resolved = resolveSlotChord(slot);
-      playChordMidiNotes(resolved.midiNotes, 'strum', 1.6);
+      playChordMidiNotes(resolved.midiNotes, style, 1.6);
     }
 
     function inspectSlot(idx) {
@@ -1384,9 +1465,11 @@
       const slot = state.progression[idx];
       if (!slot) return;
       slot.ext = resolveVariationExt(varCode, slot.degreeIdx);
+      slot.followRoot = false;
       state.inspectedSlotIndex = idx;
       if (state.selectedPatternId !== 'custom') {
         state.selectedPatternId = 'custom';
+        state.customLabel = state.progression.map(s => DEGREE_ROLES[state.mode][s.degreeIdx].roman).join(' – ');
       }
       renderPatternTemplates();
       renderProgressionSlots();
@@ -1401,9 +1484,10 @@
       }
       const role = DEGREE_ROLES[state.mode][degIdx];
       const rootVoicing = ROOT_VOICINGS[state.mode].find(v => v.id === state.rootVoicingId);
-      const ext = degIdx === 0 && rootVoicing ? rootVoicing.suffix : role.defaultExt;
+      const followRoot = degIdx === 0 && Boolean(rootVoicing);
+      const ext = followRoot ? rootVoicing.suffix : role.defaultExt;
 
-      state.progression.push({ degreeIdx: degIdx, ext });
+      state.progression.push({ degreeIdx: degIdx, ext, followRoot });
       state.selectedPatternId = 'custom';
       state.customLabel = state.progression.map(s => DEGREE_ROLES[state.mode][s.degreeIdx].roman).join(' – ');
       state.inspectedSlotIndex = state.progression.length - 1;
@@ -1417,6 +1501,36 @@
       auditionSlot(state.progression.length - 1);
     }
 
+    function duplicateProgressionBar(idx) {
+      if (state.progression.length >= 8) {
+        showToast('Max 8 bars reached');
+        return;
+      }
+      const source = state.progression[idx];
+      if (!source) return;
+      state.progression.splice(idx + 1, 0, { ...source });
+      state.selectedPatternId = 'custom';
+      state.customLabel = state.progression.map(s => DEGREE_ROLES[state.mode][s.degreeIdx].roman).join(' – ');
+      state.inspectedSlotIndex = idx + 1;
+      renderPatternTemplates();
+      renderProgressionSlots();
+      renderSlotInspector();
+      auditionSlot(idx + 1);
+    }
+
+    function moveProgressionBar(idx, delta) {
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= state.progression.length) return;
+      const [moved] = state.progression.splice(idx, 1);
+      state.progression.splice(targetIdx, 0, moved);
+      state.selectedPatternId = 'custom';
+      state.customLabel = state.progression.map(s => DEGREE_ROLES[state.mode][s.degreeIdx].roman).join(' – ');
+      state.inspectedSlotIndex = targetIdx;
+      renderPatternTemplates();
+      renderProgressionSlots();
+      renderSlotInspector();
+    }
+
     function removeProgressionBar(idx) {
       if (state.progression.length <= 1) return;
       state.progression.splice(idx, 1);
@@ -1426,6 +1540,16 @@
       renderPatternTemplates();
       renderProgressionSlots();
       renderSlotInspector();
+    }
+
+    function setGrooveFeel(feel) {
+      state.grooveFeel = feel;
+      document.querySelectorAll('.feel-btn').forEach(btn => {
+        const isActive = btn.dataset.feel === feel;
+        btn.className = isActive
+          ? 'feel-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#E07A22] text-[#14110F] transition'
+          : 'feel-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-rig-card text-[#D6C9B8] border border-rig-border hover:text-[#F5EFE6] transition';
+      });
     }
 
     function updateBpm(val) {
@@ -1447,27 +1571,49 @@
       const secondsPerBeat = 60 / state.bpm;
       const hasBars = state.progression.length > 0;
       const slot = hasBars ? state.progression[stepIdx % state.progression.length] : null;
+      const feel = state.grooveFeel;
 
-      if (beatIdx === 0) {
-        playGroovePercussionAt('kick', time);
+      if (feel === 'arp') {
+        if (beatIdx === 0) playGroovePercussionAt('kick', time);
+        if (beatIdx === 2) playGroovePercussionAt('rim', time);
         if (slot) {
-          const resolved = resolveSlotChord(slot);
-          resolved.midiNotes.forEach((midi, nIdx) => {
-            playGuitarNoteAt(midi, time + nIdx * 0.038, secondsPerBeat * 3.6, 0.22);
-          });
+          const notes = resolveSlotChord(slot).midiNotes;
+          const pickOrder = [0, 1, 2, Math.max(0, notes.length - 1)];
+          const midi = notes[pickOrder[beatIdx] % notes.length];
+          playGuitarNoteAt(midi, time, secondsPerBeat * 1.35, beatIdx === 0 ? 0.25 : 0.19);
         }
-      } else if (beatIdx === 1) {
-        playGroovePercussionAt('rim', time);
-      } else if (beatIdx === 2) {
-        playGroovePercussionAt('kick', time);
-        if (slot) {
-          const resolved = resolveSlotChord(slot);
-          resolved.midiNotes.slice(-3).forEach((midi, nIdx) => {
-            playGuitarNoteAt(midi, time + nIdx * 0.038, secondsPerBeat * 1.8, 0.16);
-          });
+      } else if (feel === 'sparse') {
+        if (beatIdx === 0) {
+          playGroovePercussionAt('kick', time);
+          if (slot) {
+            resolveSlotChord(slot).midiNotes.forEach((midi, nIdx) => {
+              playGuitarNoteAt(midi, time + nIdx * 0.055, secondsPerBeat * 3.8, 0.21);
+            });
+          }
+        } else if (beatIdx === 2) {
+          playGroovePercussionAt('rim', time);
         }
-      } else if (beatIdx === 3) {
-        playGroovePercussionAt('rim', time);
+      } else {
+        // 'strum' — Steady Groove
+        if (beatIdx === 0) {
+          playGroovePercussionAt('kick', time);
+          if (slot) {
+            resolveSlotChord(slot).midiNotes.forEach((midi, nIdx) => {
+              playGuitarNoteAt(midi, time + nIdx * 0.038, secondsPerBeat * 3.5, 0.22);
+            });
+          }
+        } else if (beatIdx === 1) {
+          playGroovePercussionAt('rim', time);
+        } else if (beatIdx === 2) {
+          playGroovePercussionAt('kick', time);
+          if (slot) {
+            resolveSlotChord(slot).midiNotes.slice(-3).forEach((midi, nIdx) => {
+              playGuitarNoteAt(midi, time + nIdx * 0.038, secondsPerBeat * 1.8, 0.16);
+            });
+          }
+        } else if (beatIdx === 3) {
+          playGroovePercussionAt('rim', time);
+        }
       }
 
       const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
@@ -1543,6 +1689,7 @@
       state.selectedPatternId = 'ii-V-I';
       state.customLabel = '';
       state.bpm = 96;
+      setGrooveFeel('strum');
 
       document.getElementById('bpmSlider').value = 96;
       document.getElementById('bpmReadout').textContent = '96 BPM';
@@ -1585,7 +1732,8 @@
       document.getElementById('btnBuildSequence').addEventListener('click', applyCustomSequenceInput);
       document.getElementById('btnPlayGroove').addEventListener('click', toggleGroovePlay);
       document.getElementById('btnAddBar').addEventListener('click', () => appendDiatonicChord(0));
-      document.getElementById('btnStrumInspectedBar').addEventListener('click', () => auditionSlot(state.inspectedSlotIndex));
+      document.getElementById('btnPickInspectedBar').addEventListener('click', () => auditionSlot(state.inspectedSlotIndex, 'arpeggio'));
+      document.getElementById('btnStrumInspectedBar').addEventListener('click', () => auditionSlot(state.inspectedSlotIndex, 'strum'));
       document.getElementById('bpmSlider').addEventListener('input', (e) => updateBpm(e.target.value));
 
       document.getElementById('customPatternInput').addEventListener('keydown', (e) => {
@@ -1598,6 +1746,11 @@
 
       document.getElementById('btnModeMajor').addEventListener('click', () => setMode('major'));
       document.getElementById('btnModeMinor').addEventListener('click', () => setMode('minor'));
+
+      document.getElementById('grooveFeelGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-feel]');
+        if (btn) setGrooveFeel(btn.dataset.feel);
+      });
 
       document.getElementById('keyGrid').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-key-idx]');
@@ -1626,6 +1779,16 @@
         const auditionBtn = e.target.closest('[data-audition-idx]');
         if (auditionBtn) {
           auditionSlot(parseInt(auditionBtn.dataset.auditionIdx, 10));
+          return;
+        }
+        const moveBtn = e.target.closest('[data-move-idx]');
+        if (moveBtn) {
+          moveProgressionBar(parseInt(moveBtn.dataset.moveIdx, 10), parseInt(moveBtn.dataset.moveDir, 10));
+          return;
+        }
+        const dupBtn = e.target.closest('[data-dup-idx]');
+        if (dupBtn) {
+          duplicateProgressionBar(parseInt(dupBtn.dataset.dupIdx, 10));
           return;
         }
         const removeBtn = e.target.closest('[data-remove-idx]');
